@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Taskrewardify: earn USDT with simple tasks on Telegram or the web</title>
+<meta name="description" content="Earn USDT by completing simple tasks on Telegram or the web: watch videos, visit websites, join channels and finish offers. Withdraw to FaucetPay.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:title" content="Taskrewardify: earn USDT with simple tasks"><meta property="og:description" content="Complete simple tasks on Telegram or the web and withdraw to FaucetPay. Monthly contests, referrals and offerwalls.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#3d5afe">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<style>
+:root{--ink:#15192e;--bg:#f1f4f9;--card:#fff;--line:#c3cadb;--mute:#454d68;--blue:#3d5afe;--bd:#2c43cf;--coin:#ffc83d;--ok:#12996a;--okb:#e1f6ee;--bad:#e5484d;--soft:#e6eafd;--dis:#b4bcd0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#eef0fa;--bg:#12162a;--card:#1a1f38;--line:#3a4270;--mute:#bcc3dc;--blue:#6c85ff;--bd:#4a63e0;--ok:#3ccf98;--okb:#143a30;--soft:#242c5a;--dis:#3a4270}}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);max-width:480px;margin:0 auto;padding:0 16px calc(92px + env(safe-area-inset-bottom));font-size:16px;line-height:1.35}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{font:inherit;cursor:pointer}
+.top{display:flex;align-items:center;gap:10px;padding:14px 0 6px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:21px;letter-spacing:-.03em;flex:1}.logo svg{width:28px;height:28px;color:var(--blue)}
+.bal{display:flex;align-items:center;gap:6px;background:var(--ink);color:var(--coin);border-radius:8px;padding:8px 12px;font-weight:700;font-variant-numeric:tabular-nums}.bal svg{width:18px;height:18px}
+#me{width:38px;height:38px;border-radius:50%;border:0;color:#fff;font-weight:700;font-size:17px}
+h1{font-size:30px;font-weight:800;letter-spacing:-.035em;margin:20px 0 4px}
+h2{font-size:24px;font-weight:800;letter-spacing:-.03em}.h2{font-size:18px;font-weight:700;margin:24px 0 12px}
+.sub{color:var(--mute);font-weight:500;margin:4px 0 18px}
+.ut{overflow-x:auto;scrollbar-width:none}.ut button{white-space:nowrap}
+.ut{display:flex;gap:24px;border-bottom:1.5px solid var(--line);margin:0 0 18px}
+.ut button{background:none;border:0;padding:10px 0;font-weight:700;color:var(--mute);position:relative}
+.ut button.on{color:var(--ink)}.ut button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1.5px;height:3px;background:var(--blue);border-radius:2px}
+.b{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700;white-space:nowrap;box-shadow:0 3px 0 var(--bd);transition:transform .08s,box-shadow .08s}
+.b:active:not(:disabled){transform:translateY(3px);box-shadow:0 0 0 var(--bd)}
+.b:disabled{background:var(--line);color:var(--mute);box-shadow:0 3px 0 var(--dis)}
+.b.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.b.ghost:active{transform:none}
+.b.full{width:100%;padding:15px;font-size:17px}
+.chip{display:inline-block;background:var(--okb);color:var(--ok);border-radius:6px;padding:4px 8px;font-weight:700;font-size:13px}
+/* ticket */
+.tk{position:relative;display:flex;background:var(--card);border:1.5px solid var(--line);border-radius:14px;margin-bottom:14px}
+.tk::before,.tk::after{content:"";position:absolute;left:81px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1.5px solid transparent;border-bottom-color:var(--line);border-right-color:var(--line);transform:rotate(45deg)}
+.tk::before{top:-11px}.tk::after{bottom:-11px;transform:rotate(225deg)}
+.tk .st{width:92px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--coin);color:#3a2a00;border-radius:12.5px 0 0 12.5px;border-right:2px dashed rgba(58,42,0,.35);padding:12px 6px}
+.st b{font-size:22px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.st span{font-size:11px;font-weight:700;letter-spacing:.06em}
+.tb{flex:1;min-width:0;padding:14px}
+.tt{font-weight:700;font-size:17px;letter-spacing:-.01em}
+.td{color:var(--mute);font-size:15px;font-weight:500;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tk.big .td{-webkit-line-clamp:unset;display:block}
+.tf{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.tp{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:13px;font-weight:600}.tp svg{width:16px;height:16px}
+.tk.big{margin-bottom:18px}.tk.big .tb{padding:18px 16px 40px}
+.stamp{position:absolute;right:16px;bottom:14px;border:3px solid var(--bad);color:var(--bad);border-radius:8px;padding:2px 12px;font-weight:800;font-size:22px;letter-spacing:.12em;transform:rotate(-12deg);opacity:0;pointer-events:none}
+.stamp.show{animation:stp .45s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes stp{from{opacity:0;transform:rotate(-12deg) scale(2.4)}to{opacity:.92;transform:rotate(-12deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.stamp.show{animation:none;opacity:.92}}
+/* partner ads */
+.grp{border:1.5px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:14px;overflow:hidden}
+.gh{display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:700;background:var(--soft)}
+.mono{width:26px;height:26px;border-radius:6px;background:var(--ink);color:var(--card);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.ar{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1.5px solid var(--line)}.ar .b{padding:9px 14px;font-size:14px}
+/* tiles, ink card */
+.ink{background:var(--ink);color:var(--card);border-radius:14px;padding:18px;margin:18px 0 12px}.ink span{font-size:14px;opacity:.95}.ink b{display:block;font-size:38px;font-weight:800;letter-spacing:-.04em;color:var(--coin);font-variant-numeric:tabular-nums}
+.two{display:flex;gap:12px}.tile2{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:14px;color:var(--mute);font-size:14px}.tile2 b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}.tile2 small{font-size:14px;color:var(--mute);font-weight:600}
+.rw2{display:flex;align-items:center;gap:14px;padding:12px 2px;border-bottom:1.5px solid var(--line)}.rw2 .tt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rg{width:52px;height:52px}.rg .rb{fill:none;stroke:var(--line);stroke-width:4}.rg .rf{fill:none;stroke:var(--blue);stroke-width:4;stroke-linecap:round}.rg text{fill:var(--ink);stroke:none;font-size:11px;font-weight:700}
+.pill{font-size:12px;font-weight:700;border-radius:6px;padding:4px 8px;background:var(--okb);color:var(--ok)}.pill.x{background:var(--line);color:var(--mute)}
+.av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;flex:none}
+.coupon{border:2px dashed var(--blue);border-radius:14px;padding:16px;background:var(--soft);margin-bottom:12px}.coupon .s{color:var(--mute);font-size:14px}
+.lk2{font-weight:700;margin:6px 0 14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row2{display:flex;gap:10px}.row2 .b{flex:1}
+.pod{display:flex;align-items:flex-end;gap:10px;margin:6px 0 20px}.pc{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+.pc .av{width:52px;height:52px}.pc:nth-child(2) .av{width:64px;height:64px;box-shadow:0 0 0 3px var(--coin)}
+.pn{font-weight:700;font-size:14px;margin-top:8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pv{font-size:13px;color:var(--mute);margin-bottom:8px}
+.pb{width:100%;border-radius:10px 10px 0 0;background:var(--soft);display:flex;justify-content:center;padding-top:8px;font-weight:800;font-size:22px;color:var(--blue)}.pb.first{background:var(--blue);color:#fff}
+.rk{width:34px;font-weight:800;color:var(--mute)}
+.you{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom));width:calc(100% - 24px);max-width:456px;background:var(--ink);color:var(--card);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:12px;z-index:4}.you .rk{color:var(--coin)}.you small{opacity:.95;font-size:13px;display:block}
+.box{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:16px}
+label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}.box label:first-child{margin-top:0}
+input,textarea{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:var(--ink)}
+textarea{min-height:92px;resize:none}input:focus,textarea:focus{outline:none;border-color:var(--blue)}
+.hint{font-size:14px;font-weight:500;color:var(--mute);margin-top:8px}.fl{display:flex;gap:8px;overflow-x:auto;margin:12px 0;scrollbar-width:none}.fl button{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--mute);border-radius:8px;padding:8px 14px;font-weight:600}.fl button.on{border-color:var(--blue);background:var(--soft);color:var(--blue)}
+.of{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;color:var(--ink)}.oi{position:relative;width:52px;height:52px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:var(--blue);flex:none;overflow:hidden}.oi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ob{flex:1;min-width:0}.ob .tt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.or{background:var(--coin);color:#3a2a00;border-radius:8px;padding:6px 10px;text-align:center;flex:none}.or b{display:block;font-weight:800;font-variant-numeric:tabular-nums}.or span{font-size:10px;font-weight:700;letter-spacing:.06em}
+.prz{font-size:12px;font-weight:800;background:var(--coin);color:#3a2a00;border-radius:6px;padding:2px 8px;margin-bottom:6px}.rw2 .prz{margin:0}
+.prem{padding:14px}.prem.on{border-color:var(--blue);background:var(--soft)}
+.empty{text-align:center;color:var(--mute);padding:34px 10px}
+/* nav + sheets */
+.tabs{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:480px;display:flex;background:var(--card);border-top:1.5px solid var(--line);padding:0 4px calc(4px + env(safe-area-inset-bottom));z-index:5}
+.tabs button{flex:1;background:none;border:0;padding:10px 2px 6px;font-size:13px;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+.tabs button.on{color:var(--blue)}.tabs button.on::before{content:"";position:absolute;top:-1.5px;left:22%;right:22%;height:3px;background:var(--blue);border-radius:0 0 3px 3px}
+body.wz .tabs,body.wz .you{display:none}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;max-width:480px;margin:0 auto}.sheet[hidden]{display:none}.wall{flex:1;border:0;width:100%;background:var(--card)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:var(--card);border-bottom:1.5px solid var(--line)}
+.bt{font-weight:700;font-size:17px}.ib{background:none;border:0;color:var(--ink);padding:8px;display:flex}.lk{background:none;border:0;color:var(--mute);font-weight:600;padding:8px}
+.db{flex:1;overflow:auto;padding:18px 16px 28px}.wf{padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:var(--card);border-top:1.5px solid var(--line)}
+.sp{border:1.5px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:12px;overflow:hidden}
+.sh{display:flex;align-items:center;gap:12px;padding:14px 16px;font-weight:700}
+.n{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}.n svg{width:16px;height:16px;stroke-width:3}
+.sb{padding:0 16px 16px}.sb .td{margin:0 0 14px;display:block}
+.sp.lock{opacity:.72}.sp.lock .sb,.sp.done .sb{display:none}.sp.act{border-color:var(--blue)}.sp.act .n{background:var(--blue);border-color:var(--blue);color:#fff}.sp.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.ind{display:flex;gap:8px;margin-bottom:22px}.ind div{flex:1;font-size:12px;font-weight:700;color:var(--mute)}.ind i{display:block;height:5px;border-radius:3px;background:var(--line);margin-bottom:6px}.ind .on{color:var(--ink)}.ind .on i{background:var(--blue)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.tile{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:16px 14px;display:flex;flex-direction:column;gap:12px;font-weight:700;text-align:left;color:var(--ink)}.tile svg{color:var(--mute)}
+.tile.on{border-color:var(--blue);background:var(--soft)}.tile.on svg{color:var(--blue)}
+.rx{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1.5px solid var(--line)}.gr{color:var(--ok);font-weight:700}
+.sw{width:50px;height:30px;border-radius:15px;border:0;background:var(--dis);position:relative;transition:background .2s}.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}.sw.on{background:var(--blue)}.sw.on::after{left:23px}
+.b.s2{padding:8px 14px;font-size:14px}
+.uic{display:inline-block;width:1em;height:1em;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAASFBMVEUAk5ONzs4Ak5NYuLgAlpYA//9wwsLc8PAAVVUin58Ak5P9/v4AAAAAjY0Af3/S7OwAlJQAqqoAkpK94+MvpqZPtLSu3NwAlpafIMKnAAAAGHRSTlOl/2r/IQH//wP//v8A/wP/0ANQ/////xOJN3uGAAAEKUlEQVR42sWa2ZKsIAxAg+sMyubG///pBW27VcLm2HXzMlX2VA6BEEIC9GHhvLZ/9FAASPoSCVAM2n6vOY8ogOCviq/KP6qPImGFcHUbYLVXBar8DSmq1z/mA9Q6dhqV1Q6VDbDqw4M/mhFA4IBa9TxV/YbgvarTAWY0Q4b6FTF4jAB0+BpotoBGjQDMdwZ6SwbMn8CdngroTYHKnSZwxl9Jeltk5dgAV/0D/ZMMVwI8q98lwFl/Qf8sxZkAT+u/EuDR+UFmCQ7++ZB+S1AuwPgnfUwO3roD6h8tnwNI/VNfALwH+qDA2wR4fAEuy7ABeK3pw6JrfgCoZydomyT1AXgmiCVLYJJWAEc9iJXLmCZkQj2J7wA8RLCpS5bWHzIMoPassEgHdISh61yvAI8BTZcjE/OYYC1Q6B7O0t8tCECq1QI8iLIlD9DNDA+rgAcJNmfq74QnYIAnira5gK5haFQ1mQayxIwcx9YKj7QnR0M9tTIWyPAWKJk/HpxmEnFVaSzokU3AxB0A5qraLPKAxIjuFkAwxI8A86HuHgBxVaOey8gWmN2g+flSnj3JXQQOOjxBxvDlLdsI2fT5ImIhScOQEeQ2Vw9tQmedBygyglwc4IQkc73OOAXKKMBZZ3AAIxpoFlLO0/vcmqa5JItICUlwucQjo2vJvPvN2YsoLYmIhSQJsVNgpujBvn+cHcTVhMgKT9tQ7YyIzxoIM2fNZpgTdy8mgD+Kvnb/9JmHqxcJUronEwkCrj4kpjHsRaJcwlsBwieZOG3rZvun87cl4qfh8GWmqAmkL4JMlylyQiOEA2Rr1pFOMxkdihhJOdlVFuEjASKnwfJ2erO75rlsmrKctz23fSeRIwdkLGc0nuJLg42HxbIvCZCQlY7kECfe0YIsCdkdYABPxBNiPw+ESM0eDQC9e3tiajBco/pNuMbvZjghFK5x/ebA8VzOUILfgvbXkxpo5NDfCW06wGwXz4WZg/f6x37bVIDw6bdpi/+CzJzj3wPw618TL/8N2SHggIB+mzpiya+P8MrBpmT90pe+ewgjWWWJXTwu6Xu4jCPyLzbnC0i0zhIkjNGaC8QraeNd/a9LYF/HSlFewhIrS4Uu4gmEJaX8aGsV8WLRckc/tQYEiiExwsKS6qeBck6YQGL6D+WclIrdNYGL6j8VpFJKauesMq7/VFLrOY8XBY+EuH6qOc8ta34ICfovZc20wuxOSNDvFGb7WiWUljdCgn6pVX2rOM4aIcq4fqw4vrafEgiUJulX/6NB8f0Wy/ebRN9vcz3QaKnCjbrvtxqtt/L7zVIeb5Z+v917u+OL9Xr/U8t967r/5D0a+Ml6NLAZwdOfPfDcZw87Iu3hBr/zcOOF6HURZIB9s9Gr+49nVPzxjLr/eGZLB1bX1pV9/vPiSPv8p9KHnwPyD/AfiEFUiw5HAAAAAElFTkSuQmCC) center/contain no-repeat;vertical-align:-.16em;margin-right:.22em}
+.st span{display:block;line-height:0;margin-top:5px}.st .uic{width:16px;height:16px;margin:0;vertical-align:0}
+.rsh{position:fixed;inset:0;z-index:40;background:rgba(10,12,28,.55);display:flex;align-items:flex-end;justify-content:center}.rsh[hidden]{display:none}
+.rp{background:var(--bg);width:100%;max-width:480px;max-height:86vh;border-radius:20px 20px 0 0;padding:10px 16px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;animation:rup .22s ease-out}
+.rp .hd{width:44px;height:5px;border-radius:3px;background:var(--line);margin:2px auto 12px}.rp .rl{overflow:auto;flex:1}
+@keyframes rup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.rp{animation:none}}
+.seg2{display:flex;gap:6px;background:var(--soft);border-radius:12px;padding:4px}.seg2 button{flex:1;border:0;background:none;padding:10px 0;border-radius:9px;font-weight:700;color:var(--mute)}.seg2 button.on{background:var(--card);color:var(--blue);box-shadow:0 0 0 1.5px var(--blue)}
+.fl.wrap{flex-wrap:wrap;overflow:visible}
+.seg3{display:flex;background:var(--soft);border-radius:18px;padding:6px;gap:6px;margin:6px 0 18px}
+.seg3 button{flex:1;border:0;background:none;padding:14px 0;border-radius:13px;font-weight:700;font-size:16px;color:var(--mute)}
+.seg3 button.on{background:linear-gradient(135deg,#2437c9,#5a3be0);color:#fff;box-shadow:0 6px 14px rgba(70,60,220,.3)}
+.hero2{background:linear-gradient(135deg,#1c2aa8,#503bd8);color:#fff;border-radius:22px;padding:18px;margin-bottom:14px}
+.hero2 .top2{display:flex;align-items:center;gap:12px}.hero2 .tro{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;flex:none}.hero2 .tro svg{width:26px;height:26px;color:var(--coin)}
+.hero2 .ttl{font-size:21px;font-weight:700;flex:1;min-width:0}.hero2 .left{background:rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.hero2 .pl{margin-top:16px;opacity:1}.hero2 .pp{font-size:46px;font-weight:800;letter-spacing:-.04em;color:var(--coin);line-height:1.1}
+.pchips{display:flex;gap:10px;overflow-x:auto;margin-top:14px;scrollbar-width:none}
+.pchip{flex:none;min-width:66px;text-align:center;border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.14);border:2px solid transparent}.pchip span{display:block;font-size:14px;font-weight:700;opacity:.9}.pchip b{display:block;font-size:17px;color:var(--coin);margin-top:2px}
+.pchip.g1{border-color:#ffc83d}.pchip.g2{border-color:#c5cbe0}.pchip.g3{border-color:#d58a4e}
+.how{border:1.5px solid var(--line);background:var(--card);border-radius:16px;margin-bottom:14px}.how button{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;padding:18px;font-size:19px;font-weight:700;color:var(--ink)}.how button svg{color:var(--blue)}.how .hb{padding:0 18px 16px;color:var(--mute);font-size:15px}.how .hb[hidden]{display:none}
+.me2{border:1.5px solid var(--line);background:var(--card);border-radius:18px;padding:16px;margin-bottom:6px}
+.me2 .r1{display:flex;align-items:center;gap:14px}.me2 .av{width:56px;height:56px;font-size:24px}.me2 .rb{background:linear-gradient(135deg,#2437c9,#5a3be0);color:#fff;border-radius:14px;padding:12px 18px;font-weight:800;font-size:22px}
+.pbar{height:8px;border-radius:5px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;background:var(--ok);border-radius:5px}
+.pod2{display:flex;align-items:flex-end;gap:10px;margin:14px 0 22px}.pc2{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+.pav{border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;flex:none}
+.crown{width:64px;height:44px;margin-bottom:-14px;position:relative;z-index:2}
+.king{background:linear-gradient(#ffd75e,#f0a800);color:#6b4600;font-weight:800;font-size:12px;letter-spacing:.2em;padding:3px 14px;border-radius:999px;margin-top:-14px;position:relative;z-index:2}
+.pblk{width:100%;border-radius:14px 14px 0 0;display:flex;justify-content:center;padding-top:10px;font-weight:800;font-size:34px;color:#4a3300}
+.pblk.p1{background:linear-gradient(#ffd75e,#f0a800)}.pblk.p2{background:linear-gradient(#e4e8f2,#a9b2c8);color:#2a3046}.pblk.p3{background:linear-gradient(#efb48e,#c97c42);color:#4a2a12}
+.lr{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:12px;margin-bottom:10px}
+.lr .rk2{width:42px;height:42px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.lr .mid{flex:1;min-width:0}.lr .mid .tt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lr .dd{display:flex;align-items:center;gap:10px;margin-top:6px}.lr .dd .pbar{flex:1}.lr .dd span{font-size:13px;color:var(--mute);white-space:nowrap}
+.ytp img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;margin-top:12px;background:var(--soft)}
+.adv{border:1.5px solid var(--line);background:var(--card);border-radius:14px;margin-top:12px;padding:0 14px}.adv summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;padding:14px 0;font-weight:700}.adv summary::-webkit-details-marker{display:none}.adv summary span{color:var(--mute);font-weight:600;font-size:14px}.adv[open] summary{border-bottom:1.5px solid var(--line);margin-bottom:10px}
+.cl{max-height:230px;overflow:auto;border:1.5px solid var(--line);border-radius:10px;padding:4px 10px;margin:6px 0 14px}.cb{display:flex;align-items:center;gap:10px;padding:7px 0;margin:0;font-weight:500;font-size:15px}
+input[type=checkbox]{width:20px;height:20px;padding:0;accent-color:var(--blue);flex:none}
+.tkimg{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:8px;background:var(--soft);display:block}
+input::placeholder,textarea::placeholder{color:#5d657f;opacity:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) input::placeholder,:root:not([data-theme=light]) textarea::placeholder{color:#a9b1cb}}
+body.land{max-width:none;padding:0}
+#landing{display:none}body.land #landing{display:block}
+body.land .top,body.land main,body.land .tabs,body.land .you{display:none}
+a.b{text-decoration:none;display:inline-block}
+.lp{max-width:980px;margin:0 auto;padding:0 18px 48px}
+.lbar{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.lhero{text-align:center;padding:40px 0 30px}
+.lpill{display:inline-block;background:var(--soft);color:var(--blue);font-weight:700;font-size:14px;border-radius:999px;padding:7px 14px;margin-bottom:16px}
+.lhero h1{font-size:clamp(34px,7vw,58px);line-height:1.04;letter-spacing:-.04em;margin:0 auto 14px;max-width:760px}
+.lhero .lead{font-size:18px;color:var(--mute);font-weight:500;max-width:620px;margin:0 auto 24px}
+.lcta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;min-height:54px}
+.lsec{padding:34px 0}.lsec h2{text-align:center;font-size:clamp(26px,5vw,36px);margin-bottom:8px}.lsub{text-align:center;color:var(--mute);font-weight:500;margin-bottom:22px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.lcard{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:18px}.lcard h3{font-size:18px;margin:12px 0 6px}.lcard p{color:var(--mute);font-weight:500;font-size:15px}
+.lcard .oi{width:44px;height:44px}.lnum{font-weight:800;font-size:15px;color:var(--blue)}
+.lband{background:var(--ink);color:var(--card);border-radius:20px;padding:30px 22px;text-align:center}.lband h2{margin-bottom:10px}.lband p{max-width:640px;margin:0 auto 6px;opacity:.92;font-weight:500}.lband .pp2{color:var(--coin);font-weight:800}
+.lfoot{text-align:center;color:var(--mute);padding:26px 0 0;font-weight:500;font-size:14px}
+.tabs button[hidden]{display:none}
+html{scroll-behavior:smooth}
+.lbg{background:radial-gradient(60% 45% at 15% 0%,rgba(61,90,254,.16),transparent 70%),radial-gradient(40% 35% at 95% 8%,rgba(255,200,61,.2),transparent 70%)}
+.lbar{position:sticky;top:0;z-index:6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 82%,transparent);margin:0 -18px;padding:14px 18px}
+.lhero2{display:grid;gap:30px;align-items:center;padding:28px 0 18px}
+.ltxt{text-align:center}.ltxt .lcard{margin:0 auto}
+.ltxt h1{font-size:clamp(34px,7vw,60px);line-height:1.03;letter-spacing:-.045em;margin:0 0 14px}
+.ltxt h1 em{font-style:normal;background:linear-gradient(135deg,#3d5afe,#7a4cf0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ltxt .lead{font-size:18px;color:var(--mute);font-weight:500}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 20px}
+.chips2 span{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;font-weight:600;font-size:14px}
+.chips2 svg{width:16px;height:16px;color:var(--ok);stroke-width:3}
+@media (min-width:860px){.lhero2{grid-template-columns:1.05fr .95fr;gap:48px;padding:52px 0 28px}.ltxt{text-align:left}.ltxt .lcard{margin:0}.chips2{justify-content:flex-start}}
+.phone{position:relative;width:100%;max-width:340px;margin:0 auto;background:var(--bg);border:2px solid var(--ink);border-radius:34px;padding:16px 14px 12px;box-shadow:0 30px 60px rgba(30,40,120,.22)}
+.phone::before{content:"";display:block;width:70px;height:6px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.ph-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:800;font-size:17px;letter-spacing:-.02em}
+.ph-bal{background:var(--ink);color:var(--coin);border-radius:8px;padding:5px 10px;font-size:14px}
+.phone .tk{margin-bottom:12px}.phone .tk .b{padding:8px 14px;font-size:14px;pointer-events:none}
+.phone .tt{font-size:15px}.phone .td{font-size:13px}.phone .tk .st{width:78px}.phone .st b{font-size:18px}
+.float{position:absolute;right:-12px;top:78px;z-index:2;background:var(--coin);color:#3a2a00;border-radius:12px;padding:8px 12px;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.2);animation:fl 3.4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.stats4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0 6px}
+.stats4 div{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:14px;text-align:center}.stats4 b{display:block;font-size:24px;letter-spacing:-.03em}.stats4 span{color:var(--mute);font-size:14px;font-weight:500}
+.lcard .oi.ac{background:color-mix(in srgb,var(--ac) 15%,transparent);color:var(--ac)}
+.tag2{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--ac,var(--blue));background:color-mix(in srgb,var(--ac,var(--blue)) 12%,transparent);border-radius:6px;padding:4px 8px}
+.lband.g{background:linear-gradient(135deg,#1c2aa8,#503bd8);color:#fff}
+.lband ul{list-style:none;padding:0;margin:16px auto 22px;display:grid;gap:10px;max-width:520px;text-align:left}.lband li{display:flex;gap:10px;align-items:flex-start;font-weight:600}.lband li svg{color:var(--coin);stroke-width:3;margin-top:2px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}.rv.in{opacity:1;transform:none}
+.lfoot a{color:var(--blue);font-weight:700;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.float{animation:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%) translateY(-90px);background:var(--ink);color:var(--card);padding:11px 18px;border-radius:10px;font-weight:600;transition:transform .25s;z-index:50;max-width:90%}#toast.show{transform:translateX(-50%) translateY(0)}
+/* ===== Polish layer v2: visual refinement only, no markup/JS changes ===== */
+:root{--r:16px;--sh1:0 1px 2px rgba(21,25,46,.05),0 6px 18px rgba(21,25,46,.06);--sh2:0 2px 4px rgba(21,25,46,.06),0 14px 34px rgba(21,25,46,.12);--g:linear-gradient(135deg,#3d5afe,#6a45ec)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--sh1:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.28);--sh2:0 2px 4px rgba(0,0,0,.35),0 14px 34px rgba(0,0,0,.45)}}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+/* depth: soft shadows on every card-like surface */
+.tk,.grp,.box,.sp,.me2,.lr,.of,.tile2,.how,.adv,.tile,.lcard,.stats4 div{box-shadow:var(--sh1)}
+.tk,.of,.lr,.lcard{transition:transform .18s ease,box-shadow .18s ease}
+@media (hover:hover){.tk:hover,.of:hover,.lr:hover,.lcard:hover{transform:translateY(-2px);box-shadow:var(--sh2)}.tile:hover{border-color:var(--blue)}}
+/* header */
+.top{position:sticky;top:0;z-index:5;margin:0 -16px;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.bal{background:linear-gradient(135deg,var(--ink),color-mix(in srgb,var(--ink) 78%,var(--blue)));border-radius:999px;padding:8px 14px;box-shadow:var(--sh1)}
+#me{background-image:var(--g);box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--blue)}
+/* buttons: richer primary, tactile press kept */
+.b{background:var(--g);border-radius:12px;box-shadow:0 3px 0 var(--bd),0 8px 16px rgba(61,90,254,.25);min-height:44px}
+.b:active:not(:disabled){box-shadow:0 0 0 var(--bd)}
+.b:disabled{background:var(--line);box-shadow:0 3px 0 var(--dis)}
+.b.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ib,.lk,.tabs button,.seg2 button,.fl button{min-height:44px}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:2px;border-radius:8px}
+input:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent)}
+/* floating glass bottom nav */
+.tabs{left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));width:calc(100% - 24px);max-width:456px;border:1px solid var(--line);border-radius:22px;padding:4px;background:color-mix(in srgb,var(--card) 86%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:var(--sh2)}
+.tabs button{border-radius:16px;margin:0 2px;padding:8px 2px 6px;transition:background .2s,color .2s}
+.tabs button.on{background:var(--soft)}.tabs button.on::before{display:none}
+.tabs button.on svg{transform:translateY(-1px) scale(1.08)}.tabs svg{transition:transform .2s}
+.you{bottom:calc(88px + env(safe-area-inset-bottom));border-radius:16px;box-shadow:var(--sh2)}
+/* hero + ink cards */
+.ink{background:linear-gradient(135deg,var(--ink),color-mix(in srgb,var(--ink) 70%,var(--blue)));border-radius:20px;box-shadow:var(--sh2)}
+.hero2,.seg3 button.on,.me2 .rb,.lband.g{background-image:linear-gradient(135deg,#2437c9,#5a3be0 60%,#7a4cf0)}
+.hero2{border-radius:24px;box-shadow:0 18px 40px rgba(70,60,220,.28)}
+.chip,.pill,.prz{border-radius:999px}
+/* sheets and bottom-sheet motion */
+.rp{box-shadow:0 -12px 40px rgba(0,0,0,.25);animation:rup .28s cubic-bezier(.2,.9,.3,1)}
+.rsh{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.bar{background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#toast{border-radius:999px;box-shadow:var(--sh2)}
+/* gentle entrance for each screen */
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#v>*{animation:up .32s ease both}#v>*:nth-child(2){animation-delay:.04s}#v>*:nth-child(3){animation-delay:.08s}#v>*:nth-child(n+4){animation-delay:.12s}
+/* landing */
+.lbg{background:radial-gradient(55% 40% at 12% 0%,rgba(61,90,254,.22),transparent 70%),radial-gradient(40% 35% at 95% 6%,rgba(255,200,61,.26),transparent 70%),radial-gradient(45% 30% at 50% 100%,rgba(122,76,240,.14),transparent 70%)}
+.lcard{border-radius:20px}.stats4 div{border-radius:18px}.stats4 b{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.phone{box-shadow:0 30px 70px rgba(40,50,140,.28)}
+/* desktop web: centred app column on a soft backdrop */
+@media (min-width:900px){html{background:radial-gradient(50% 40% at 20% 0%,rgba(61,90,254,.12),transparent 70%),radial-gradient(40% 35% at 90% 10%,rgba(255,200,61,.14),transparent 70%),var(--bg)}body:not(.land){min-height:100vh;box-shadow:0 0 0 1px var(--line),0 40px 100px rgba(21,25,46,.14)}}
+@media (prefers-reduced-motion:reduce){#v>*,.rp{animation:none}.tk,.of,.lr,.lcard,.tabs svg{transition:none}.tk:hover,.of:hover,.lr:hover,.lcard:hover{transform:none}}
+/* ===== Desktop: full-width app (cards stretch to full size) ===== */
+@media (min-width:900px){
+body:not(.land){max-width:none;margin:0;padding:0 40px calc(112px + env(safe-area-inset-bottom));box-shadow:none}
+body:not(.land) .top{margin:0 -40px;padding-left:40px;padding-right:40px}
+body:not(.land) .tabs{max-width:720px}
+.you{max-width:none;width:calc(100% - 80px)}
+.sheet{max-width:none;margin:0}
+.rp{max-width:720px}
+}
+:root{--usdt:url(data:image/png;base64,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);--rd:url(data:image/png;base64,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)}
+/* balance card */
+.bcard{position:relative;overflow:hidden;border-radius:28px;padding:22px 22px 20px;color:#fff;margin:0 0 18px;background:linear-gradient(135deg,#1f47d6 0%,#146a9a 55%,#0f7d6a 100%);box-shadow:0 18px 40px rgba(20,90,140,.28)}
+.bcard::after{content:"";position:absolute;right:-30px;top:34px;width:210px;height:210px;background:var(--usdt) center/contain no-repeat;opacity:.13;pointer-events:none}
+.bcard>*{position:relative;z-index:1}
+.bcard .bl{font-size:17px;font-weight:600;opacity:.95}
+.bcard .bv{display:flex;align-items:center;gap:12px;margin:10px 0 4px}
+.bcard .bi{width:52px;height:52px;border-radius:50%;background:var(--usdt) center/cover;box-shadow:0 0 0 3px rgba(255,255,255,.85);flex:none}
+.bcard .bn{font-size:clamp(32px,10vw,46px);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.05}
+.bcard .bs{font-size:15px;font-weight:600;opacity:.95}
+.bcard .bw{display:block;width:100%;margin-top:16px;min-height:52px;border:0;border-radius:999px;background:#fff;color:#0b7a55;font:inherit;font-weight:800;font-size:18px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.14);transition:transform .1s,box-shadow .1s}
+.bcard .bw:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.14)}
+/* Powered by Reward Developer */
+body.land>.pw{display:none}
+/* LIVE withdrawals ticker */
+.live[hidden]{display:none}
+.live{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:10px 12px;margin:0 0 12px;box-shadow:var(--sh1);overflow:hidden;white-space:nowrap}
+.live .lv{display:flex;align-items:center;gap:7px;background:#dff7ec;color:#0b6b4a;border:1.5px solid #9be3c4;border-radius:999px;padding:7px 12px;font-weight:800;font-size:14px;letter-spacing:.04em}
+.live .lv i{width:9px;height:9px;border-radius:50%;background:#12b76a;animation:lvp 1.6s ease-in-out infinite}
+.live .lwin{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.live .ltrack{display:flex;width:max-content;animation:lmq var(--dur,30s) linear infinite}
+.live:hover .ltrack,.live:active .ltrack{animation-play-state:paused}
+.live .li{display:flex;align-items:center;gap:8px;margin-right:30px;flex:none}
+@keyframes lmq{to{transform:translateX(-50%)}}
+.live .ln{font-weight:800}.live .la{font-weight:800;color:#0b7a55}.live .lt{background:var(--soft);color:var(--mute);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+@keyframes lvp{50%{opacity:.35}}
+@media (prefers-color-scheme:dark){.live .lv{background:#123a2c;color:#6fe3b0;border-color:#1d6b4f}.live .la{color:#6fe3b0}}
+@media (prefers-reduced-motion:reduce){.live .lv i,.live .ltrack{animation:none}.live .lwin{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+.pw{display:flex;justify-content:center;padding:14px 0 2px}.pw i{display:block;width:min(260px,72%);aspect-ratio:480/151;background:var(--rd) center/contain no-repeat}
+</style></head><body>
+<header class="top"><div class="logo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5" stroke-dasharray="2.2 2.2"/></svg>Taskrewardify</div>
+<div class="bal"><span id="bal"><i class="uic"></i>0.00</span></div>
+<button id="me" aria-label="Profile">?</button></header>
+<main id="v"></main>
+<div class="pw"><i role="img" aria-label="Powered by Reward Developer"></i></div>
+<nav class="tabs">
+<button data-v="earn" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M9 6v12" stroke-dasharray="2 2.4"/></svg>Earn</button>
+<button data-v="ads"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6L7 10H4zM18 9a4 4 0 0 1 0 6"/></svg>Campaigns</button>
+<button data-v="ref"><svg viewBox="0 0 24 24"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 20V7M12 7C9 7 7 6 7 4.5S9.5 3 12 7c2.5-4 5-3 5-2.5S15 7 12 7z"/></svg>Invite</button>
+<button data-v="board"><svg viewBox="0 0 24 24"><path d="M4 20V11h5v9M9.5 20V5h5v15M15 20v-6h5v6"/></svg>Ranks</button>
+<button data-v="wallet"><svg viewBox="0 0 24 24"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7zm0 0 11-3v3"/><circle cx="16" cy="13.5" r="1"/></svg>Wallet</button>
+</nav>
+<div id="w" class="sheet" hidden></div><div id="d" class="sheet" hidden></div><div id="p" class="sheet" hidden></div><div id="o" class="sheet" hidden></div><div id="t" class="sheet" hidden></div><div id="r" class="rsh" hidden></div>
+<div id="landing" class="lbg"><div class="lp">
+<div class="lbar"><div class="logo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5" stroke-dasharray="2.2 2.2"/></svg>Taskrewardify</div><a class="b s2" href="#login">Login</a></div>
+<section class="lhero2">
+<div class="ltxt">
+<div class="lpill">On Telegram and on the web</div>
+<h1>Earn <em>USDT</em> with simple tasks</h1>
+<p class="lead" style="margin:0 0 18px">Watch YouTube videos, visit websites, join channels and finish offers. Withdraw to your FaucetPay wallet once you reach $0.10.</p>
+<div class="chips2"><span><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Free to join</span><span><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>FaucetPay payouts</span><span><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Telegram and web</span></div>
+<div class="lcard" id="login" style="max-width:460px;text-align:left">
+<div class="seg2" id="ltabs"><button data-lt="mail" class="on">FaucetPay email</button><button data-lt="tg">Telegram</button></div>
+<div id="lmail" style="margin-top:14px"><div class="lpill" style="margin-bottom:0">Paid in USDT via FaucetPay</div>
+<label>FaucetPay email</label><input id="lemail" type="email" inputmode="email" autocomplete="email" placeholder="name@email.com">
+<button class="b full" id="lgo" style="margin-top:12px">Log in</button>
+<p class="hint">No password needed. Payouts always go to this email, so use your own FaucetPay email.</p></div>
+<div id="ltg" hidden style="margin-top:14px;text-align:center"><div id="tgw" style="display:flex;justify-content:center;min-height:44px"></div><a class="b ghost" id="otg" href="#" style="margin-top:12px">Open in Telegram</a></div></div>
+</div>
+<div class="phone" aria-hidden="true"><div class="float">+0.0005</div>
+<div class="ph-top"><span>Taskrewardify</span><span class="ph-bal"><i class="uic"></i>0.84</span></div>
+<div class="tk"><div class="st"><b>0.0005</b><span><i class="uic"></i></span></div><div class="tb"><div class="tt">Watch our video</div><div class="td">Dev Academy · watch 90s</div><div class="tf"><span class="tp">YouTube search</span><button class="b" tabindex="-1">Start</button></div></div></div><div class="tk"><div class="st"><b>0.005</b><span><i class="uic"></i></span></div><div class="tb"><div class="tt">Follow on X</div><div class="td">Send your username</div><div class="tf"><span class="tp">Manual task</span><button class="b" tabindex="-1">Start</button></div></div></div><div class="tk"><div class="st"><b>0.00015</b><span><i class="uic"></i></span></div><div class="tb"><div class="tt">Read the guide</div><div class="td">Stay on the page 5s</div><div class="tf"><span class="tp">Website · Daily</span><button class="b" tabindex="-1">Start</button></div></div></div>
+<div class="hint" style="text-align:center;margin:0">Example tasks</div></div>
+</section>
+<div class="stats4" data-rv><div><b>$0.10</b><span>minimum payout</span></div><div><b>0.00015</b><span>USDT, cheapest task</span></div><div><b>$40</b><span>monthly contest prizes</span></div><div><b>20%</b><span>referral commission</span></div></div>
+<div class="live" id="wlive" hidden style="max-width:760px;margin:6px auto 26px"><span class="lv"><i></i>LIVE</span><div class="lwin"><div class="ltrack" id="wtrack"></div></div></div>
+ <section class="lsec" id="how"><h2>How it works</h2><p class="lsub">No investment. Just your time.</p><div class="lgrid">
+<div class="lcard" data-rv><div class="lnum">01</div><h3>Log in</h3><p>Use your FaucetPay email or Telegram. No password needed.</p></div>
+<div class="lcard" data-rv><div class="lnum">02</div><h3>Complete tasks</h3><p>Pick a task, pass the captcha, finish it and collect your reward instantly.</p></div>
+<div class="lcard" data-rv><div class="lnum">03</div><h3>Withdraw</h3><p>Request a payout to your FaucetPay wallet whenever your balance reaches the minimum.</p></div></div></section>
+<section class="lsec"><h2>Ways to earn</h2><p class="lsub">Several income streams in one app.</p><div class="lgrid"><div class="lcard" data-rv style="--ac:#3d5afe"><div class="oi ac"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6L7 10H4zM18 9a4 4 0 0 1 0 6"/></svg></div><h3>Social tasks</h3><p>Join channels and groups, start bots and open Mini Apps.</p></div><div class="lcard" data-rv style="--ac:#e5484d"><div class="oi ac"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg></div><h3>YouTube and websites</h3><p>Watch videos, search and find a secret code, or visit a site. Repeat tasks every 24 hours.</p><span class="tag2">from 0.00015 USDT</span></div><div class="lcard" data-rv style="--ac:#12996a"><div class="oi ac"><svg viewBox="0 0 24 24"><path d="M12 3v18M16.5 7.5C16 6 14.3 5 12 5S8 6.2 8 8c0 4.5 8 2.5 8 7 0 1.8-1.8 3-4 3s-4-1-4.5-2.5"/></svg></div><h3>Offerwalls</h3><p>Install apps and finish offers for bigger rewards.</p></div><div class="lcard" data-rv style="--ac:#d98e04"><div class="oi ac"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 20h8M10 17h4"/></svg></div><h3>Monthly contests</h3><p>A $20 earning contest and a $20 referral contest every month.</p><span class="tag2">$40 in prizes</span></div><div class="lcard" data-rv style="--ac:#7a4cf0"><div class="oi ac"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 14c2 .6 3 2.2 3 5"/></svg></div><h3>Invite friends</h3><p>Get 20% of what your friends earn from tasks, and 5% of their ad spend.</p><span class="tag2">20% + 5%</span></div><div class="lcard" data-rv style="--ac:#0e8fb0"><div class="oi ac"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/></svg></div><h3>Manual tasks</h3><p>Do any action, send a report and get paid when the advertiser approves it.</p><span class="tag2">0.005 USDT per task</span></div></div></section>
+<section class="lsec" data-rv><div class="lband g"><h2>Promote your channel, bot, link or video</h2><ul><li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Pay only for real completions, from 0.0003 USDT per view</li><li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Target by country, device and language</li><li><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Top up your ad credit with TON</li></ul><a class="b" style="background:#fff;color:#1c2aa8;box-shadow:0 3px 0 rgba(0,0,0,.25)" href="#login">Start advertising</a></div></section>
+<section class="lsec"><h2>Questions</h2><div style="max-width:720px;margin:0 auto" data-rv><details class="adv"><summary>Is it free to use?</summary><p class="hint" style="margin-top:0;padding-bottom:12px">Yes. Earning is free. You only pay if you choose to advertise.</p></details><details class="adv"><summary>How do I get paid?</summary><p class="hint" style="margin-top:0;padding-bottom:12px">Request a withdrawal to your FaucetPay wallet from the Wallet tab. The minimum is $0.10.</p></details><details class="adv"><summary>Do I need Telegram?</summary><p class="hint" style="margin-top:0;padding-bottom:12px">No. On the website you can log in with your FaucetPay email and earn from offerwalls, websites, YouTube and manual tasks. Tasks that need Telegram (channels, groups, bots, Mini Apps) are shown to Telegram accounts only.</p></details><details class="adv"><summary>Why log in with Telegram?</summary><p class="hint" style="margin-top:0;padding-bottom:12px">It gives you one account for the Telegram Mini App and the website, with no password. We only receive your public Telegram name and ID.</p></details><details class="adv"><summary>Can I use more than one account?</summary><p class="hint" style="margin-top:0;padding-bottom:12px">No. One account per person. Fake or copied proofs are rejected and cheating can lead to reversed rewards and a ban.</p></details></div></section>
+<section class="lsec" data-rv><div class="lband"><h2>Ready to start earning?</h2><p>Log in in under a minute and complete your first task.</p><p style="margin-top:14px"><a class="b" href="#login">Log in</a></p></div></section>
+<div class="lfoot"><button class="lk" data-rules style="color:var(--blue);font-weight:700">Rules</button> · <a id="otg2" href="#">Open in Telegram</a><p>Taskrewardify</p><div class="pw"><i role="img" aria-label="Powered by Reward Developer"></i></div></div>
+</div></div>
+<div id="toast"></div>
+<script>
+const API = 'https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev'; // <-- apna Worker URL
+const TS_KEY = 'YOUR_TURNSTILE_SITE_KEY';                    // Cloudflare Turnstile site key
+const PUBSCALE_APP_ID = 'YOUR_PUBSCALE_APP_ID';              // 8-digit PubScale app id
+const PUBSCALE_SANDBOX = false;                              // true only while testing
+const UPWALL_APP_ID = '';                                      // UpWall app_id (API key) from your dashboard
+const TIMEWALL_URL = '';                                       // TimeWall offerwall link from your dashboard, put {uid} where the user id goes
+const REF_BASE = 'https://t.me/YOUR_BOT/app';                // your bot's Mini App link
+const BOT_NAME = (REF_BASE.match(/t\.me\/([^\/?#]+)/) || [])[1] || 'YOUR_BOT';
+const PRICE_X = 2, WAIT = 15000, MAXC = 8;
+// timer only for miniapp and link tasks (others: no wait); wait depends on the reward (ms): >= $0.01 -> 60s, >= $0.005 -> 30s, >= $0.002 -> 10s, otherwise 5s
+const PACKS = {link: {0.0003: 5, 0.0007: 10, 0.001: 20, 0.0013: 30, 0.0016: 60}, youtube: {0.0003: 8, 0.0008: 15, 0.001: 20, 0.0013: 30, 0.0018: 60, 0.0025: 120}};   // price -> seconds, repeatable every 24 h
+const waitPrice = (type, p) => { if (PACKS[type]) return (PACKS[type][+(+p).toFixed(6)] || 5) * 1000; if (type !== 'miniapp') return 0; const r = Number(p) + 1e-9; return r >= 0.01 ? 60000 : r >= 0.005 ? 30000 : r >= 0.002 ? 10000 : 5000; };
+const waitFor = t => t.type === 'ytsearch' ? ((t.dur || 0) + 15) * 1000 : t.wait_s != null ? t.wait_s * 1000 : waitPrice(t.type, t.reward * PRICE_X);   // wait_s is stored on the task
+const IN_TG = !!(window.Telegram && Telegram.WebApp && Telegram.WebApp.initData), WEB = !IN_TG;
+let TOKEN = ''; try { TOKEN = localStorage.getItem('tkn') || ''; } catch (e) {}
+// Inside Telegram we use the real WebApp object; on the website we use a small stand-in
+const tg = IN_TG ? Telegram.WebApp : {initData: '', platform: '', initDataUnsafe: {}, ready() {}, expand() {}, openLink: u => { window.open(u, '_blank', 'noopener'); }, openTelegramLink: u => { window.open(u, '_blank', 'noopener'); }};
+tg.ready(); tg.expand();
+const $ = s => document.querySelector(s), v = $('#v');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = n => { let s = (+n).toFixed(6).replace(/0+$/, ''); if ((s.split('.')[1] || '').length < 2) s = (+n).toFixed(2); return s; };
+const usd = n => `<i class="uic"></i>${num(n)}`;   // USDT icon + amount (for HTML)
+const usdTxt = n => num(n) + ' USDT';                  // plain text (toasts, textContent)
+const usd4 = n => `<i class="uic"></i>${(+n).toFixed(4)}`;
+const rv = n => (+n).toFixed(6).replace(/0+$/, '').replace(/\.$/, '');
+const BACK = '<svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg>', CHECK = '<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+const ICON = {
+  channel: '<path d="M4 10v4h3l7 4V6L7 10H4zM18 9a4 4 0 0 1 0 6"/>',
+  group: '<circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 14c2 .6 3 2.2 3 5"/>',
+  bot: '<rect x="5" y="9" width="14" height="10" rx="3"/><path d="M12 9V6M9.5 13v1.5M14.5 13v1.5"/><circle cx="12" cy="5" r="1"/>',
+  link: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  miniapp: '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 9.5h17"/>',
+  views: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  manual: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>',
+  youtube: '<rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.5z"/>',
+  ytsearch: '<circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-5.2-5.2M9 8.2l3.2 2.3L9 12.8z"/>'
+};
+const TYPE = {
+  channel: {n: 'Join channel', l: 'Telegram channel link', p: 'https://t.me/yourchannel', v: 1},
+  group: {n: 'Join group', l: 'Telegram group link', p: 'https://t.me/yourgroup', v: 1},
+  bot: {n: 'Start bot', l: 'Bot link', p: 'https://t.me/yourbot'},
+  link: {n: 'Visit link', l: 'Website URL', p: 'https://example.com'},
+  miniapp: {n: 'Open mini app', l: 'Mini app link', p: 'https://t.me/yourbot/app'},
+  views: {n: 'Post views', l: 'Telegram post link', p: 'https://t.me/yourchannel/123'},
+  manual: {n: 'Manual task', l: 'Link (optional)', p: 'https://example.com', opt: 1},
+  youtube: {n: 'YouTube views', l: 'YouTube video link', p: 'https://youtube.com/watch?v=...'},
+  ytsearch: {n: 'YouTube search', l: 'YouTube video URL', p: 'https://youtube.com/watch?v=...'}
+};
+const FIXED = {views: 0.001, manual: 0.01};   // fixed advertiser price per user
+const devCat = () => { if (WEB) { const ua = navigator.userAgent || ''; return /android/i.test(ua) ? 'android' : /iphone|ipad|ipod/i.test(ua) ? 'ios' : 'desktop'; } const p = String(tg.platform || '').toLowerCase(); return p.startsWith('android') ? 'android' : p === 'ios' ? 'ios' : p ? 'desktop' : ''; };   // sent to the server for device targeting
+const ic = k => `<svg viewBox="0 0 24 24">${ICON[k] || ICON.link}</svg>`;
+const AVC = ['#3d7bf5', '#1fa971', '#7a5cf0', '#e0702f', '#d6458c', '#14a3a3'];
+const avc = s => { let h = 0; for (const c of String(s || '?')) h = (h * 31 + c.codePointAt(0)) | 0; return AVC[Math.abs(h) % AVC.length]; };
+const av = n => `<div class="av" style="background:${avc(n)}">${esc([...String(n || '?')][0].toUpperCase())}</div>`;
+let me = {balance: 0}, tasks = [], ads = [], view = 'earn', earnTab = 'our', busy = false, W = {}, D = null, dTimer = null, refSort = 'new', bTab = 'earn';
+
+async function api(p, body) {
+  const r = await fetch(API + p, {method: body ? 'POST' : 'GET', headers: Object.assign({'Content-Type': 'application/json', 'X-Platform': devCat(), 'X-Lang': (navigator.language || 'en').slice(0, 2)}, IN_TG ? {'X-Init-Data': tg.initData} : {'X-Web-Token': TOKEN}), body: body ? JSON.stringify(body) : undefined});
+  const d = await r.json();
+  if (r.status === 401 && WEB) { try { localStorage.removeItem('tkn'); } catch (e) {} TOKEN = ''; initLanding(); throw new Error(d.error || 'Please log in'); }
+  if (!r.ok) throw new Error(d.error || 'Error'); return d;
+}
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2400); }
+async function refreshMe() {
+  try { me = await api('/api/me'); $('#bal').innerHTML = usd(me.balance); document.querySelectorAll('[data-bal]').forEach(e => { e.textContent = b4(me.balance); }); const m = $('#me'); m.textContent = [...String(me.name || '?')][0].toUpperCase(); m.style.background = avc(me.name); }
+  catch (e) { toast(e.message); }
+}
+
+/* ---------- Earn ---------- */
+const b4 = n => (+n || 0).toFixed(4);
+const bCard = () => `<div class="bcard"><div class="bl">Total balance</div><div class="bv"><span class="bi"></span><span class="bn">$<span data-bal>${b4(me.balance)}</span></span></div><div class="bs">≈ <span data-bal>${b4(me.balance)}</span> USDT</div><button class="bw" id="bwd">Withdraw</button></div>`;
+let liveRows = [], liveAt = 0;
+async function loadLive(bid = 'live', tid = 'ltrack', pub = false) {
+  const box = $('#' + bid); if (!box) return;
+  try { if (!liveAt || Date.now() - liveAt > 60000) { liveRows = pub ? await (await fetch(API + '/api/live')).json() : await api('/api/live'); liveAt = Date.now(); } } catch (e) { return; }
+  if (!Array.isArray(liveRows) || !liveRows.length) return;   // no real payouts yet: ticker stays hidden
+  const track = $('#' + tid); if (!track) return;
+  const item = r => { const e = document.createElement('span'); e.className = 'li';
+    const n = document.createElement('b'); n.className = 'ln'; n.textContent = r.name;
+    const ic = document.createElement('i'); ic.className = 'uic';
+    const a = document.createElement('b'); a.className = 'la'; a.textContent = '$' + (+r.amount).toFixed(2);
+    const t = document.createElement('span'); t.className = 'lt'; t.textContent = 'Withdrawal';
+    e.append(n, ic, a, t); return e; };
+  box.hidden = false; track.textContent = '';
+  liveRows.forEach(r => track.append(item(r)));
+  const setW = track.scrollWidth || 1, reps = Math.max(1, Math.ceil(Math.max(box.clientWidth, 900) / setW));
+  track.textContent = '';
+  for (let k = 0; k < reps * 2; k++) liveRows.forEach(r => track.append(item(r)));   // two equal halves = seamless loop
+  track.style.setProperty('--dur', Math.max(12, Math.round(track.scrollWidth / 2 / 45)) + 's');   // about 45px per second
+}
+function showEarn() {
+  v.innerHTML = `<div class="live" id="live" hidden><span class="lv"><i></i>LIVE</span><div class="lwin"><div class="ltrack" id="ltrack"></div></div></div>${bCard()}<h1>Earn</h1><p class="sub">Pick a task, finish it, get paid.</p>
+  <div class="ut"><button data-t="our" class="${earnTab === 'our' ? 'on' : ''}>Tasks</button><button data-t="manual" class="${earnTab === 'manual' ? 'on' : ''}">Manual</button>${WEB ? '' : `<button data-t="partner" class="${earnTab === 'partner' ? 'on' : ''}">Partner ads</button>`}<button data-t="offers" class="${earnTab === 'offers' ? 'on' : ''}">Offers</button></div>${earnTab === 'manual' ? '<p class="hint" style="margin:-6px 0 14px">Send honest proof. Fake or copied proofs are rejected. <button class="lk" data-rules style="padding:0;color:var(--blue);font-weight:700">Read the rules</button></p>' : ''}<div id="list"></div><div id="subs"></div>`;
+  loadLive();
+  $('#bwd').onclick = () => document.querySelector('.tabs button[data-v="wallet"]').click();
+  v.querySelectorAll('.ut button').forEach(b => b.onclick = () => { earnTab = b.dataset.t; showEarn(); });
+  if (earnTab === 'our' || earnTab === 'manual') tasks = [];
+  if (earnTab === 'manual') { drawTasks(); loadTasks(); loadSubs(); } else if (earnTab === 'our') { drawTasks(); loadTasks(); } else if (earnTab === 'partner') { drawWatch(); loadAds(); } else drawOffers();
+}
+async function loadTasks() { try { tasks = await api('/api/tasks' + (earnTab === 'manual' ? '?kind=manual' : '')); tasks.forEach(x => { x.at = Date.now(); }); } catch (e) { toast(e.message); } if (view === 'earn' && (earnTab === 'our' || earnTab === 'manual')) drawTasks(); }
+function drawTasks() {
+  const l = $('#list'); if (!l) return;
+  l.innerHTML = tasks.length ? tasks.map(t => `<div class="tk"><div class="st"><b>${rv(t.reward)}</b><span><i class="uic"></i></span></div><div class="tb">${t.type === 'ytsearch' ? `<img class="tkimg" src="${ytThumb(esc(t.vid))}" alt="" onerror="this.remove()">` : ''}<div class="tt">${esc(t.title)}</div><div class="td">${esc(t.type === 'ytsearch' ? t.chan + ' · watch ' + t.dur + 's' : (t.description || TYPE[t.type]?.n || ''))}</div><div class="tf"><span class="tp">${ic(t.type)}${esc(TYPE[t.type]?.n || '')}${t.premium ? ' · <b style="color:var(--blue)">Premium</b>' : ''}${t.type === 'link' || t.type === 'youtube' ? ' · Daily' : ''}</span><button class="b" data-a="open" data-id="${t.id}">Start</button></div></div></div>`).join('') : (earnTab === 'manual' ? '<div class="empty">No manual tasks right now. Check back soon.</div>' : '<div class="empty">No tasks right now. Check back soon.</div>');
+}
+v.addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  if (b.dataset.a === 'ad') return playAd(b.dataset.id);
+  if (b.dataset.a === 'open') openTask(+b.dataset.id);
+});
+setInterval(() => { if (view === 'earn' && earnTab === 'partner' && ads.some(a => a.next > Date.now() - 1000)) drawWatch(); }, 1000);
+
+/* ---------- Offerwall (PubScale) ---------- */
+const OFS = [['all', 'All'], ['GAMING', 'Gaming'], ['CPI', 'Install'], ['CPR', 'Register'], ['FINANCE', 'Finance'], ['NEW', 'New']];
+const OTYPE = {CPI: 'Install', CPR: 'Register', CPL: 'Lead', CPC: 'Click', CPE: 'Engage', CPA: 'Action', APK_INSTALL: 'Install', APK_REGISTER: 'Register'};
+let offers = null, oq = '', ofilt = 'all', osort = 'top';
+const plat = () => { const p = String(tg.platform || ''); return p.startsWith('android') ? 'android' : p === 'ios' ? 'ios' : 'web'; };
+async function drawOffers() {
+  const l = $('#list'); if (!l) return;
+  l.innerHTML = `<input id="oqi" placeholder="Search apps" value="${esc(oq)}">
+  <div class="fl">${OFS.map(([k, n]) => `<button data-f="${k}" class="${ofilt === k ? 'on' : ''}">${n}</button>`).join('')}<button data-s="1" class="${osort === 'new' ? 'on' : ''}">Newest first</button></div>
+  <div id="ol"></div><div id="wl"></div>`;
+  $('#oqi').oninput = e => { oq = e.target.value; fillOffers(); };
+  l.querySelectorAll('.fl button').forEach(b => b.onclick = () => { if (b.dataset.s) osort = osort === 'new' ? 'top' : 'new'; else ofilt = b.dataset.f; drawOffers(); });
+  const walls = [];
+  if (PUBSCALE_APP_ID && !PUBSCALE_APP_ID.startsWith('YOUR_')) walls.push(['PubScale', wallUrl]);
+  if (UPWALL_APP_ID) walls.push(['UpWall', () => 'https://offerwall.upwall.io/?app_id=' + encodeURIComponent(UPWALL_APP_ID) + '&userid=' + encodeURIComponent(me.id)]);
+  if (TIMEWALL_URL) walls.push(['TimeWall', () => TIMEWALL_URL.replace('{uid}', encodeURIComponent(me.id))]);
+  $('#wl').innerHTML = walls.length ? `<div class="h2">Full offerwalls</div><div class="grp">${walls.map(([n], i) => `<div class="ar" style="border-top:${i ? '' : '0'}"><div class="mono">${esc(n[0])}</div><div class="tt" style="flex:1">${esc(n)}</div><button class="b" data-w="${i}">Open</button></div>`).join('')}</div>` : '';
+  $('#wl').querySelectorAll('button[data-w]').forEach(b => b.onclick = async () => { if (!me.id) await refreshMe(); const w = walls[+b.dataset.w]; openWall(w[0], w[1]()); });
+  if (offers === null) {
+    $('#ol').innerHTML = '<div class="empty">Loading offers...</div>';
+    try { offers = await api('/api/offers?plat=' + plat()); } catch (e) { if ($('#ol')) $('#ol').innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  }
+  if (view === 'earn' && earnTab === 'offers') fillOffers();
+}
+function fillOffers() {
+  const l = $('#ol'); if (!l || !offers) return;
+  let r = offers.filter(o => (ofilt === 'all' || o.c.includes(ofilt) || o.t === ofilt) && o.n.toLowerCase().includes(oq.trim().toLowerCase()));
+  if (osort === 'new') r = r.slice().sort((a, b) => b.u - a.u);
+  l.innerHTML = r.length ? r.slice(0, 60).map(o => `<button class="of" data-id="${esc(o.id)}"><div class="oi">${esc([...o.n][0] || '?')}${o.ic ? `<img src="${esc(o.ic)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div><div class="ob"><div class="tt">${esc(o.n)}</div><div class="td" style="margin-top:2px">${esc(OTYPE[o.t] || o.t || 'Offer')}${o.g.length > 1 ? ' · Multi reward' : ''}${o.c.includes('GAMING') ? ' · Gaming' : ''}</div></div><div class="or"><span>UP TO</span><b>${usd(o.r)}</b></div></button>`).join('') : '<div class="empty">No offers match. Try another filter.</div>';
+  l.querySelectorAll('.of').forEach(b => b.onclick = () => openOffer(b.dataset.id));
+}
+function openOffer(id) {
+  const o = (offers || []).find(x => x.id === id); if (!o) return;
+  $('#o').innerHTML = `<div class="bar"><button class="ib" id="ob" aria-label="Back">${BACK}</button><div class="bt">Offer</div><span style="width:40px"></span></div>
+  <div class="db"><div class="of" style="cursor:default"><div class="oi">${esc([...o.n][0] || '?')}${o.ic ? `<img src="${esc(o.ic)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div><div class="ob"><div class="tt" style="font-size:19px">${esc(o.n)}</div><div class="td" style="margin-top:2px">${esc(OTYPE[o.t] || o.t || 'Offer')}</div></div><div class="or"><span>UP TO</span><b>${usd(o.r)}</b></div></div>
+  <div class="h2">Steps and rewards</div>${(o.g.length ? o.g : [{t: 'Complete the offer', s: '', r: o.r}]).map((g, i) => `<div class="sp"><div class="sh"><span class="n">${i + 1}</span><span style="flex:1">${esc(g.t)}</span><span class="chip">${usd(g.r)}</span></div>${g.s ? `<div class="sb"><p class="td" style="margin:0">${esc(g.s).replace(/\n/g, '<br>')}</p></div>` : ''}</div>`).join('')}
+  <p class="hint">Finish every step in the app. Your reward is added automatically once the offer is confirmed, which can take a few minutes.</p></div>
+  <div class="wf"><button class="b full" id="ogo">Start offer</button></div>`;
+  $('#o').hidden = false; document.body.classList.add('wz');
+  $('#ob').onclick = closeWall;
+  $('#ogo').onclick = async () => { try { const d = await api('/api/offer/go', {id}); tg.openLink(d.url); } catch (e) { toast(e.message); } };
+}
+function wallUrl() { return `https://wow.pubscale.com?app_id=${encodeURIComponent(PUBSCALE_APP_ID)}&user_id=${encodeURIComponent(me.id)}` + (PUBSCALE_SANDBOX ? '&sandbox=true' : ''); }
+function wallHTML(u) { return `<iframe class="wall" src="${esc(u)}" allow="clipboard-write"></iframe>`; }
+function openWall(name, u) {
+  $('#o').innerHTML = `<div class="bar"><button class="ib" id="ob" aria-label="Back">${BACK}</button><div class="bt">${esc(name)}</div><button class="lk" id="oext">Open in browser</button></div>${wallHTML(u)}`;
+  $('#o').hidden = false; document.body.classList.add('wz');
+  $('#ob').onclick = closeWall; $('#oext').onclick = () => tg.openLink(u);
+}
+function closeWall() { $('#o').hidden = true; $('#o').innerHTML = ''; document.body.classList.remove('wz'); refreshMe(); }
+
+/* ---------- Rules ---------- */
+// Edit these texts to match your own policy.
+const RULES = [
+  ['General information', 'Please make sure your task is in the right category and follows all the rules below, otherwise it may be rejected or removed.'],
+  ['Social tasks (channel, group)', 'Public links only, and our bot must be an admin. Rejected: channels or chats without an avatar, with empty content, or with inappropriate posts (18+, scams, airdrops, etc.).'],
+  ['Bot and Mini app tasks', 'Avoid: suspicious airdrops, giveaways, mass channel subscriptions, or untrusted bots and apps.'],
+  ['Web tasks (link, YouTube, post views)', 'Prohibited: links, videos or posts with inappropriate content (18+, scams, fake giveaways, airdrops, etc.).'],
+  ['YouTube search tasks', 'Your video must be public, and the secret code must be visible inside the video or its description. Use a keyword where your video really appears in YouTube search. Misleading keywords, fake codes and harmful or age-restricted videos are not allowed.'],
+  ['Manual tasks', 'Any action: registration, a review, a game level and so on. Describe clearly what to do and what to send in the report. Prohibited: 18+, scams, requests for passwords, seed phrases and other private data. Review reports honestly. Reports you do not review within 7 days are approved automatically.'],
+  ['For users', 'One account per person. Send real reports only: fake or copied reports are rejected. Cheating can lead to reversed rewards and a ban.']
+];
+function openRules() {
+  const r = $('#r');
+  r.innerHTML = `<div class="rp" role="dialog" aria-label="Rules"><div class="hd"></div><div class="rl">${RULES.map(([t, x]) => `<div class="box" style="margin-bottom:10px"><div class="tt" style="font-size:16px">${esc(t)}</div><div class="td" style="display:block;margin-top:6px">${esc(x)}</div></div>`).join('')}</div><button class="b full" id="rok" style="margin-top:10px">Got it</button></div>`;
+  r.hidden = false;
+  $('#rok').onclick = () => { r.hidden = true; };
+  r.onclick = e => { if (e.target === r) r.hidden = true; };
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-rules]')) openRules(); });
+
+/* ---------- YouTube search task ---------- */
+const YT_RE = /^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#\/].*)?$/;
+const ytId = u => { const m = YT_RE.exec(String(u || '').trim()); return m ? m[1] : null; };
+const ytPrice = d => d <= 60 ? 0.004 : d <= 120 ? 0.006 : d <= 300 ? 0.01 : 0.016;   // advertiser price per user by watch duration
+const ytThumb = id => 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+const hap = k => { try { tg.HapticFeedback.notificationOccurred(k); } catch (e) {} };
+const hapTick = () => { try { tg.HapticFeedback.impactOccurred('light'); } catch (e) {} };
+async function copyText(s) {
+  try { await navigator.clipboard.writeText(s); }
+  catch (e) { const a = document.createElement('textarea'); a.value = s; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (x) {} a.remove(); }
+}
+function drawYtp() {
+  const el = $('#ytp'); if (!el) return;
+  const id = ytId(W.url);
+  el.innerHTML = id ? `<img src="${ytThumb(id)}" alt="Video thumbnail">` : '<div class="hint">Paste a YouTube link to see the thumbnail.</div>';
+  const im = el.querySelector('img'); if (im) im.onerror = () => { el.innerHTML = '<div class="hint">Thumbnail could not be loaded.</div>'; };
+}
+const REG = {
+  'Tier 1': ['US', 'CA', 'GB', 'AU', 'NZ', 'DE', 'FR', 'NL', 'SE', 'NO', 'DK', 'CH', 'IE', 'AT', 'BE', 'FI'],
+  Europe: ['GB', 'DE', 'FR', 'ES', 'IT', 'NL', 'SE', 'NO', 'DK', 'FI', 'PL', 'PT', 'IE', 'CH', 'AT', 'BE', 'CZ', 'RO', 'UA', 'GR', 'HU', 'BG', 'RS', 'HR', 'SK'],
+  Asia: ['IN', 'ID', 'PH', 'VN', 'TH', 'MY', 'PK', 'BD', 'LK', 'NP', 'JP', 'KR', 'SG', 'KH', 'MM'],
+  'Middle East': ['AE', 'SA', 'TR', 'EG', 'IQ', 'IR', 'IL', 'JO', 'QA', 'KW', 'OM', 'LB'],
+  'Latin America': ['BR', 'AR', 'CO', 'CL', 'PE', 'VE', 'EC', 'UY', 'BO', 'PY', 'MX'],
+  Africa: ['NG', 'ZA', 'KE', 'GH', 'MA', 'DZ', 'ET', 'TZ', 'UG', 'SN', 'CM', 'CI']
+};
+const CN = {US: 'United States', CA: 'Canada', GB: 'United Kingdom', AU: 'Australia', NZ: 'New Zealand', DE: 'Germany', FR: 'France', NL: 'Netherlands', SE: 'Sweden', NO: 'Norway', DK: 'Denmark', CH: 'Switzerland', IE: 'Ireland', AT: 'Austria', BE: 'Belgium', FI: 'Finland', ES: 'Spain', IT: 'Italy', PL: 'Poland', PT: 'Portugal', CZ: 'Czechia', RO: 'Romania', UA: 'Ukraine', GR: 'Greece', HU: 'Hungary', BG: 'Bulgaria', RS: 'Serbia', HR: 'Croatia', SK: 'Slovakia', RU: 'Russia', KZ: 'Kazakhstan', IN: 'India', ID: 'Indonesia', PH: 'Philippines', VN: 'Vietnam', TH: 'Thailand', MY: 'Malaysia', PK: 'Pakistan', BD: 'Bangladesh', LK: 'Sri Lanka', NP: 'Nepal', JP: 'Japan', KR: 'South Korea', SG: 'Singapore', KH: 'Cambodia', MM: 'Myanmar', AE: 'United Arab Emirates', SA: 'Saudi Arabia', TR: 'Turkey', EG: 'Egypt', IQ: 'Iraq', IR: 'Iran', IL: 'Israel', JO: 'Jordan', QA: 'Qatar', KW: 'Kuwait', OM: 'Oman', LB: 'Lebanon', BR: 'Brazil', AR: 'Argentina', CO: 'Colombia', CL: 'Chile', PE: 'Peru', VE: 'Venezuela', EC: 'Ecuador', UY: 'Uruguay', BO: 'Bolivia', PY: 'Paraguay', MX: 'Mexico', NG: 'Nigeria', ZA: 'South Africa', KE: 'Kenya', GH: 'Ghana', MA: 'Morocco', DZ: 'Algeria', ET: 'Ethiopia', TZ: 'Tanzania', UG: 'Uganda', SN: 'Senegal', CM: 'Cameroon', CI: 'Ivory Coast'};
+const FREQ = [[0, 'Once ever'], [3600, 'Every 1 hour'], [10800, 'Every 3 hours'], [21600, 'Every 6 hours'], [43200, 'Every 12 hours'], [86400, 'Every 24 hours'], [172800, 'Every 2 days'], [259200, 'Every 3 days'], [604800, 'Every 7 days']];
+const DEVS = [['android', 'Android'], ['ios', 'iOS'], ['desktop', 'Desktop']];
+const geoTxt = () => W.geo.length ? W.geo.length + ' selected' : 'All countries';
+const devTxt = () => W.devs.length ? W.devs.map(k => DEVS.find(d => d[0] === k)[1]).join(', ') : 'All devices';
+const fqLabel = () => (FREQ.find(f => f[0] === +W.freq) || FREQ[0])[1];
+function ytDetails() {
+  return `<label>Public title</label><input data-f="title" maxlength="20" placeholder="e.g. Learn Telegram bots" value="${esc(W.title)}"><div class="hint" id="c_title">${W.title.length}/20 characters</div>
+  <label>Internal title (optional)</label><input data-f="ititle" maxlength="40" placeholder="Only you see this name in Campaigns" value="${esc(W.ititle)}">
+  <label>Search keyword</label><input data-f="kw" maxlength="80" placeholder="how to make telegram bot" value="${esc(W.kw)}"><div class="hint" id="c_kw">${W.kw.length}/80 characters</div><div class="hint" style="margin-top:2px">Users search this on YouTube, so pick a keyword where your video really shows up.</div>
+  <label>Channel name</label><input data-f="chan" maxlength="60" placeholder="Your channel name" value="${esc(W.chan)}">
+  <label>Secret code</label><input data-f="code" maxlength="40" autocomplete="off" placeholder="A word or number shown in the video or description" value="${esc(W.code)}"><div class="hint">Users find it inside your video or its description and enter it to finish. It is never shown in the app, and it is not case sensitive.</div>
+  <label>Instructions for users (optional)</label><textarea data-f="description" maxlength="300" placeholder="e.g. The code is shown at 1:20 and also in the description">${esc(W.description)}</textarea><div class="hint" id="c_description">${W.description.length}/300 characters</div>`;
+}
+function ytBudget() {
+  const regs = Object.keys(REG).map(r => `<button data-gr="${r}">${r}</button>`).join('') + '<button data-gr="*all">Add all</button><button data-gr="*none">Clear</button>';
+  const list = Object.entries(CN).sort((a, b) => a[1].localeCompare(b[1])).map(([c, n]) => `<label class="cb"><input type="checkbox" data-gc="${c}"${W.geo.includes(c) ? ' checked' : ''}>${n}</label>`).join('');
+  return `<label>Watch duration (seconds)</label><div class="fl wrap">${[30, 60, 90, 120, 180, 300].map(d => `<button data-d="${d}" class="${+W.dur === d ? 'on' : ''}">${d}s</button>`).join('')}</div>
+  <input data-f="dur" type="number" min="30" max="600" step="1" value="${esc(W.dur)}"><div class="hint">From 30 to 600 seconds. Users get 15 extra seconds to search for your video. Price per completion: <b id="ytprice">${usd(ytPrice(+W.dur || 0) * (W.premium ? 2 : 1))}</b></div>
+  <div class="box prem${W.premium ? ' on' : ''}" style="display:flex;align-items:center;gap:12px;margin-top:16px"><div class="oi" style="width:44px;height:44px">${CROWN}</div><div style="flex:1;min-width:0"><div class="tt" style="font-size:16px">User quality: Telegram Premium only</div><div class="td" style="margin-top:2px">Higher quality users, 2x price per completion</div></div><button class="sw${W.premium ? ' on' : ''}" id="psw" aria-label="Premium users only"></button></div>
+  <details class="adv"><summary>Countries <span id="gcn">${geoTxt()}</span></summary><p class="hint" style="margin-top:0">Nothing selected means all countries. Country comes from the user's connection.</p><div class="fl wrap">${regs}</div><div class="cl">${list}</div></details>
+  <details class="adv"><summary>Devices <span id="dvn">${devTxt()}</span></summary><div class="fl wrap">${DEVS.map(([k, n]) => `<button data-dv="${k}" class="${W.devs.includes(k) ? 'on' : ''}">${n}</button>`).join('')}</div><p class="hint">Nothing selected means all devices. The device is read from the Telegram app.</p></details>
+  <details class="adv"><summary>Language <span>${W.langs.length ? W.langs.length + ' selected' : 'Everyone'}</span></summary><div class="fl wrap">${LANGS.map(([c, n]) => `<button data-l="${c}" class="${W.langs.includes(c) ? 'on' : ''}">${n}</button>`).join('')}</div><p class="hint">Users are matched by their Telegram app language. Nothing selected means everyone.</p></details>
+  <details class="adv"><summary>Frequency <span id="fqn">${fqLabel()}</span></summary><p class="hint" style="margin-top:0">How often the same user can do this task again. Every repeat needs the secret code again.</p><div class="fl wrap">${FREQ.map(([s, n]) => `<button data-fq="${s}" class="${+W.freq === s ? 'on' : ''}">${n}</button>`).join('')}</div></details>
+  <details class="adv"><summary>Limits</summary><label style="margin-top:0">Hourly cap (completions per hour, 0 = unlimited)</label><input data-f="capH" type="number" min="0" placeholder="0" value="${esc(W.capH)}">
+  <label>Daily cap (completions per day, 0 = unlimited)</label><input data-f="capD" type="number" min="0" placeholder="0" value="${esc(W.capD)}">
+  <label>Only show to users with fewer than this many completions in the last 24 hours (0 = unlimited)</label><input data-f="max24" type="number" min="0" max="999" placeholder="0" value="${esc(W.max24)}"><div style="height:12px"></div></details>
+  <label>Number of completions</label><div class="fl wrap">${PRESETS.map(n => `<button data-n="${n}" class="${wusers() === n ? 'on' : ''}">${n.toLocaleString('en')}</button>`).join('')}</div>
+  <label>Total budget (USDT)</label><input data-f="budget" type="number" step="0.1" min="0.1" placeholder="Min $0.10" value="${esc(W.budget)}"><div class="ink" id="cost"></div>`;
+}
+function ytRows() {
+  const rw = (l, v) => `<div class="rx"><span style="color:var(--mute)">${l}</span><span style="text-align:right;word-break:break-all;max-width:62%;font-weight:600">${v}</span></div>`;
+  return rw('Keyword', esc(W.kw)) + rw('Channel', esc(W.chan)) + rw('Watch duration', W.dur + ' s') + rw('Secret code', esc(W.code)) + rw('Countries', geoTxt()) + rw('Devices', devTxt()) + rw('Repeat', fqLabel()) +
+    rw('Caps', (+W.capH || 'no') + '/hour, ' + (+W.capD || 'no') + '/day') + rw('Fewer than (24h)', +W.max24 ? W.max24 + ' completions' : 'No limit');
+}
+const ytCard = t => `<div class="box" style="margin-bottom:14px;padding:12px"><img src="${ytThumb(esc(t.vid))}" alt="Video thumbnail" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;background:var(--soft)" onerror="this.style.display='none'"><div style="display:flex;justify-content:space-between;gap:10px;margin-top:10px"><div style="min-width:0"><div class="td" style="margin:0">Channel</div><div class="tt" style="font-size:16px">${esc(t.chan)}</div></div><div style="text-align:right"><div class="td" style="margin:0">Watch time</div><div class="tt" style="font-size:16px">${t.dur} s</div></div></div></div>`;
+const ytS2 = t => `<section class="sp" id="s2" data-n="2"><div class="sh"><span class="n">2</span>Search, watch and find the code</div><div class="sb">
+  <div class="coupon" style="margin:0 0 12px;padding:12px"><div class="s">Search keyword</div><div class="lk2" style="white-space:normal;margin:4px 0 10px">${esc(t.kw)}</div><button class="b ghost s2" id="ycopy">Copy keyword</button></div>
+  <ol class="td" style="display:block;margin:0 0 12px;padding-left:18px"><li>Copy the keyword and open YouTube.</li><li>Search it and find the video that matches the thumbnail above.</li><li>Watch it for at least ${t.dur} seconds.</li><li>Find the secret code in the video or its description.${t.description ? ' Hint: ' + esc(t.description) : ''}</li></ol>
+  <button class="b full" id="yopen">Open YouTube</button><p class="hint" id="ycd" style="margin-top:10px"></p></div></section>`;
+const ytS3 = () => `<section class="sp" id="s3" data-n="3"><div class="sh"><span class="n">3</span>Enter the secret code</div><div class="sb"><input id="ycode" maxlength="40" placeholder="Secret code" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="b full" id="ysub" style="margin-top:12px">Submit code</button><p class="hint" style="margin-top:10px">The code is not case sensitive. You have 5 attempts.</p></div></section>`;
+function ytBind() {
+  const t = D.t;
+  const start = async () => {
+    if (!D.cap) { toast('Complete the captcha first'); return false; }
+    if (!D.opened) {
+      try { const r = await api('/api/yts/start', {id: t.id}); D.opened = r.started_at - (r.now - Date.now()); hapTick(); }
+      catch (e) { hap('error'); toast(e.message); return false; }
+    }
+    return true;
+  };
+  $('#ycopy').onclick = async () => { if (!(await start())) return; await copyText(t.kw); hap('success'); toast('Keyword copied'); updDetail(); };
+  $('#yopen').onclick = async () => { if (!(await start())) return; tg.openLink('https://www.youtube.com/results?search_query=' + encodeURIComponent(t.kw)); updDetail(); };
+  $('#ysub').onclick = async () => {
+    if (D.busy) return; const code = $('#ycode').value.trim();
+    if (!code) { hap('error'); return toast('Enter the secret code'); }
+    D.busy = true; updDetail();
+    try { const r = await api('/api/yts/submit', {id: t.id, code}); D.done = 1; $('#stamp').classList.add('show'); hap('success'); toast('Correct! Earned ' + usdTxt(r.reward)); tasks = tasks.filter(x => x.id !== t.id); refreshMe(); setTimeout(closeTask, 1500); }
+    catch (e) { hap('error'); toast(e.message); }
+    if (D) { D.busy = false; updDetail(); }
+  };
+}
+
+/* ---------- Task detail ---------- */
+const STEPS = {
+  channel: ['Open the channel', 'Join the channel'], group: ['Open the group', 'Join the group'],
+  bot: ['Open the bot', 'Start it and look around'], link: ['Open the website', 'Stay on the page a few seconds'],
+  miniapp: ['Open the mini app', 'Use it for a few seconds'], views: ['Open the post', 'View the post'],
+  manual: ['Open the link', 'Do what the instructions say'],
+  youtube: ['Open the video', 'Watch it for the full time shown']
+};
+function openTask(id) {
+  const t = tasks.find(x => x.id === id); if (!t) return;
+  const man = t.type === 'manual', yt = t.type === 'ytsearch', hasUrl = !!t.url;
+  D = {t, cap: false, opened: 0, done: 0, busy: false, img: ''};
+  if (yt && t.st) D.opened = t.st - ((t.now || Date.now()) - (t.at || Date.now()));   // timer already started on the server
+  const [s1, s2] = STEPS[t.type] || STEPS.link;
+  const s2html = yt ? ytS2(t) : (!man || hasUrl) ? `<section class="sp" id="s2" data-n="2"><div class="sh"><span class="n">2</span>${esc(s1)}</div><div class="sb"><p class="td">${esc(s2)}. Then come back here.</p><button class="b full" id="bopen" data-m="open">Open task link</button></div></section>` : '';
+  const n3 = hasUrl || !man ? 3 : 2;
+  const s3html = yt ? ytS3() : man
+    ? `<section class="sp" id="s3" data-n="${n3}"><div class="sh"><span class="n">${n3}</span>Send your report</div><div class="sb"><p class="td" style="margin-bottom:10px">You have ${t.ttl || 24} h after opening the task to send your report.</p><textarea id="proof" maxlength="300" placeholder="What did you do? Add your username, a link or a short text"></textarea><div class="hint" id="c_proof" style="margin-bottom:12px">0/300 characters</div><input type="file" id="shotf" accept="image/*" hidden><button class="b ghost full" id="shotb" style="margin-bottom:10px">${t.shot ? 'Attach screenshot (required)' : 'Attach screenshot (optional)'}</button><div id="shotp"></div><button class="b full" id="bsubmit">Submit report</button><p class="hint" style="margin-top:10px">The advertiser reviews your report. Your reward is added once it is approved, or automatically after 7 days.</p></div></section>`
+    : `<section class="sp" id="s3" data-n="3"><div class="sh"><span class="n">3</span>Collect your reward</div><div class="sb"><button class="b full" id="bclaim" data-m="claim">Claim ${usd(t.reward)}</button></div></section>`;
+  $('#d').innerHTML = `<div class="bar"><button class="ib" id="dback" aria-label="Back">${BACK}</button><div class="bt">Task</div><button class="lk" id="dskip">Skip task</button></div>
+  <div class="db"><div class="tk big"><div class="st"><b>${rv(t.reward)}</b><span><i class="uic"></i></span></div><div class="tb"><div class="tp">${ic(t.type)}${esc(TYPE[t.type]?.n || '')}</div><div class="tt" style="font-size:21px;margin-top:8px">${esc(t.title)}</div><div class="td">${esc(t.description || '')}</div></div><div class="stamp" id="stamp">${man ? 'SENT' : 'PAID'}</div></div>
+  ${yt ? ytCard(t) : ''}<section class="sp" id="s1" data-n="1"><div class="sh"><span class="n">1</span>Verify you're human</div><div class="sb"><div id="cf" style="min-height:65px"></div></div></section>
+  ${s2html}${s3html}</div>`;
+  $('#d').hidden = false; document.body.classList.add('wz');
+  $('#dback').onclick = closeTask;
+  $('#dskip').onclick = async () => { try { await api('/api/skip', {id: t.id}); } catch (e) {} tasks = tasks.filter(x => x.id !== t.id); toast('Task skipped'); closeTask(); };
+  if ($('#bopen')) $('#bopen').onclick = dAct;
+  if ($('#bclaim')) $('#bclaim').onclick = dAct;
+  if ($('#bsubmit')) $('#bsubmit').onclick = dSubmit;
+  if (yt) ytBind();
+  const pf = $('#proof'); if (pf) pf.oninput = () => { $('#c_proof').textContent = pf.value.length + '/300 characters'; };
+  const sb = $('#shotb'); if (sb) { sb.onclick = () => $('#shotf').click(); $('#shotf').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { D.img = await shrink(f); $('#shotp').innerHTML = `<img src="${D.img}" alt="" style="max-width:100%;max-height:200px;border-radius:10px;margin-bottom:10px">`; } catch (x) { toast('Could not read that image'); } }; }
+  updDetail(); mountCaptcha(0);
+  clearInterval(dTimer); dTimer = setInterval(updDetail, 500);
+}
+function closeTask() { clearInterval(dTimer); D = null; $('#d').hidden = true; document.body.classList.remove('wz'); if (view === 'earn' && (earnTab === 'our' || earnTab === 'manual')) drawTasks(); }
+function mountCaptcha(n) {
+  const el = $('#cf'); if (!el || !D) return;
+  if (!window.turnstile) { if (n < 10) return setTimeout(() => mountCaptcha(n + 1), 500); el.innerHTML = '<div class="hint">Captcha failed to load. Check your connection.</div>'; return; }
+  const id = D.t.id;
+  turnstile.render(el, {sitekey: TS_KEY, theme: 'auto', callback: async tok => {
+    try { await api('/api/captcha', {id, token: tok}); if (D && D.t.id === id && D.t.type === 'manual' && !D.t.url) await api('/api/start', {id}); if (D && D.t.id === id) { D.cap = true; if (D.t.type === 'manual' && !D.t.url) D.opened = Date.now(); updDetail(); } }
+    catch (e) { toast(e.message); try { turnstile.reset(el); } catch (x) {} }
+  }, 'error-callback': () => toast('Captcha error. Try again')});
+}
+function dState() { if (D.done) return 5; if (!D.cap) return 0; if (!D.opened) return 1; return Date.now() - D.opened >= waitFor(D.t) ? 3 : 2; }
+function updDetail() {
+  if (!D) return;
+  const P = dState(), set = (id, s) => { const e = $(id); if (!e) return; e.className = 'sp ' + s; e.querySelector('.n').innerHTML = s === 'done' ? CHECK : e.dataset.n; };
+  set('#s1', P === 0 ? 'act' : 'done'); set('#s2', P === 0 ? 'lock' : P < 3 ? 'act' : 'done'); set('#s3', P === 3 ? 'act' : P === 5 ? 'done' : 'lock');
+  const o = $('#bopen'); if (o) { o.disabled = P !== 1; o.textContent = P === 2 ? 'Wait ' + Math.ceil((waitFor(D.t) - (Date.now() - D.opened)) / 1000) + 's' : 'Open task link'; }
+  const bc = $('#bclaim'); if (bc) bc.disabled = P !== 3;
+  const bs = $('#bsubmit'); if (bs) bs.disabled = P !== 3 || D.busy;
+  const ys = $('#ysub'); if (ys) ys.disabled = P !== 3 || D.busy;
+  const yc = $('#ycopy'), yo = $('#yopen'); if (yc) yc.disabled = P < 1; if (yo) yo.disabled = P < 1;
+  const cd = $('#ycd');
+  if (cd) {
+    const left = D.opened ? Math.ceil((waitFor(D.t) - (Date.now() - D.opened)) / 1000) : 0;
+    cd.textContent = !D.cap ? 'Complete the captcha first.' : !D.opened ? 'Tap Copy keyword or Open YouTube to start the timer.' : left > 0 ? `Timer running. The code box unlocks in ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}.` : 'Time is up. Enter the code below.';
+  }
+}
+async function dAct(e) {
+  if (!D || D.busy) return; const m = e.currentTarget.dataset.m, t = D.t; D.busy = true;
+  try {
+    if (m === 'open') { await api('/api/start', {id: t.id}); D.opened = Date.now(); /t\.me\//.test(t.url) ? tg.openTelegramLink(t.url) : tg.openLink(t.url); }
+    if (m === 'claim') { const r = await api('/api/claim', {id: t.id}); D.done = 1; $('#stamp').classList.add('show'); toast('Earned ' + usdTxt(r.reward) + (t.type === 'link' || t.type === 'youtube' ? '. Come back in 24 h for the next one.' : '')); tasks = tasks.filter(x => x.id !== t.id); refreshMe(); setTimeout(closeTask, 1500); }
+  } catch (err) { toast(err.message); }
+  if (D) { D.busy = false; updDetail(); }
+}
+async function dSubmit() {
+  if (!D || D.busy) return; const t = D.t, proof = $('#proof').value.trim();
+  if (proof.length < 3) return toast('Add your proof');
+  if (t.shot && !D.img) return toast('Attach a screenshot');
+  D.busy = true; updDetail();
+  try { await api('/api/manual/submit', {id: t.id, proof, img: D.img || ''}); D.done = 1; $('#stamp').classList.add('show'); toast('Submitted for review'); tasks = tasks.filter(x => x.id !== t.id); setTimeout(closeTask, 1500); }
+  catch (err) { toast(err.message); }
+  if (D) { D.busy = false; updDetail(); }
+}
+
+function shrink(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      let w = im.width, h = im.height; const m = 900;
+      if (Math.max(w, h) > m) { const k = m / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
+      const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(im, 0, 0, w, h);
+      let q = 0.6, d = c.toDataURL('image/jpeg', q);
+      while (d.length > 150000 && q > 0.3) { q -= 0.1; d = c.toDataURL('image/jpeg', q); }
+      URL.revokeObjectURL(url); d.length > 150000 ? rej(new Error('big')) : res(d);
+    };
+    im.onerror = () => rej(new Error('bad')); im.src = url;
+  });
+}
+/* ---------- Manual tasks ---------- */
+async function loadSubs() {
+  let r = []; try { r = await api('/api/manual/mine'); } catch (e) { return; }
+  const el = $('#subs'); if (!el || view !== 'earn' || earnTab !== 'manual') return;
+  el.innerHTML = r.length ? '<div class="h2">Your submissions</div>' + r.map(s => `<div class="rw2"><div style="flex:1;min-width:0"><div class="tt">${esc(s.title)}</div><div class="td" style="margin-top:0">${new Date(s.created_at).toLocaleDateString()}</div></div>${s.status === 'approved' ? `<span class="chip">+${usd(s.reward)}</span>` : s.status === 'rejected' ? '<span class="pill" style="background:rgba(229,72,77,.14);color:var(--bad)">Rejected</span>' : '<span class="pill x">Pending</span>'}</div>`).join('') : '';
+}
+async function openReview(id) {
+  let d; try { d = await api('/api/manual/pending?id=' + id); } catch (e) { return toast(e.message); }
+  $('#o').innerHTML = `<div class="bar"><button class="ib" id="ob" aria-label="Back">${BACK}</button><div class="bt">${esc(d.title)}</div><span style="width:40px"></span></div><div class="db" id="rvl"></div>`;
+  $('#o').hidden = false; document.body.classList.add('wz');
+  $('#ob').onclick = closeReview;
+  const draw = () => {
+    $('#rvl').innerHTML = d.list.length ? d.list.map(s => `<div class="box" style="margin-bottom:12px" data-s="${s.id}"><div class="tt">${esc(s.name)}</div><div class="td" style="margin:0 0 8px">${new Date(s.created_at).toLocaleString()}</div><p style="word-break:break-word;margin-bottom:12px">${esc(s.proof)}</p>${s.img ? `<img src="${esc(s.img)}" alt="screenshot" style="max-width:100%;border-radius:10px;margin-bottom:12px">` : ''}<div class="row2"><button class="b ghost s2" data-ok="0">Reject</button><button class="b s2" data-ok="1">Approve</button></div></div>`).join('') : '<div class="empty">Nothing left to review.</div>';
+    $('#rvl').querySelectorAll('[data-ok]').forEach(b => b.onclick = async () => {
+      const sid = +b.closest('[data-s]').dataset.s; b.disabled = true;
+      try { await api('/api/manual/review', {sid, ok: b.dataset.ok === '1'}); d.list = d.list.filter(x => x.id !== sid); draw(); } catch (e) { toast(e.message); b.disabled = false; }
+    });
+  };
+  draw();
+}
+function closeReview() { $('#o').hidden = true; $('#o').innerHTML = ''; document.body.classList.remove('wz'); if (view === 'ads') showAds(); }
+
+/* ---------- Partner ads ---------- */
+// Har ad ka SDK code yahan lagao. Return true = ad poora dekha gaya, false/throw = fail.
+const HOOKS = {
+  adsgram_video: async () => { await window.Adsgram.init({blockId: 'YOUR_ADSGRAM_BLOCK_ID'}).show(); return true; },
+  adsgram_inter: async () => { await window.Adsgram.init({blockId: 'int-YOUR_ADSGRAM_INTERSTITIAL_ID'}).show(); return true; },
+  // adexium_inter, adexium_push, adexium_bot, taddy_bot, richads_video, richads_banner,
+  // richads_push, richads_bot, onclicka_support: apne purane apps wala SDK code yahan paste karo
+};
+async function loadAds() { try { ads = await api('/api/ads'); } catch (e) { toast(e.message); } if (view === 'earn' && earnTab === 'partner') drawWatch(); }
+function drawWatch() {
+  const l = $('#list'); if (!l) return;
+  const g = {}; ads.forEach(a => (g[a.net] = g[a.net] || {n: a.netName, items: []}).items.push(a));
+  l.innerHTML = Object.values(g).map(n => `<div class="grp"><div class="gh"><span class="mono">${esc(n.n[0])}</span>${esc(n.n)}</div>` + n.items.map(a => {
+    const w = Math.ceil((a.next - Date.now()) / 1000), lab = a.kind === 'watch' ? 'Watch' : a.kind === 'send' ? 'Send' : 'View';
+    const bt = a.left <= 0 ? '<button class="b" disabled>Done</button>' : w > 0 ? `<button class="b" disabled>${w}s</button>` : `<button class="b" data-a="ad" data-id="${a.id}">${lab}</button>`;
+    return `<div class="ar"><div style="flex:1;min-width:0"><div class="tt" style="font-size:16px">${esc(a.label)}</div><div class="td" style="margin-top:2px">${a.reward ? 'Up to ' + usd(a.reward) : 'No reward'} · ${Math.max(0, a.left)} left today</div></div>${bt}</div>`;
+  }).join('') + '</div>').join('') || '<div class="empty">Loading ads...</div>';
+}
+async function playAd(id) {
+  if (busy) return;
+  if (!HOOKS[id]) return toast('This ad is not set up yet');
+  busy = true;
+  try {
+    await api('/api/ad/start', {id});
+    if (!(await HOOKS[id]())) throw new Error('Ad not completed');
+    const d = await api('/api/ad/claim', {id});
+    toast(d.reward ? 'Earned ' + usdTxt(d.reward) : 'Thanks for the support');
+    refreshMe();
+  } catch (e) { toast(e.message || 'Ad not completed'); }
+  busy = false; loadAds();
+}
+
+/* ---------- Campaigns ---------- */
+const ring = p => `<svg class="rg" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="rb"/><circle cx="22" cy="22" r="18" class="rf" stroke-dasharray="${(p * 1.131).toFixed(1)} 113.1" transform="rotate(-90 22 22)"/><text x="22" y="26" text-anchor="middle">${Math.round(p)}%</text></svg>`;
+async function showAds() {
+  v.innerHTML = '<h1>Campaigns</h1><p class="sub">Promote a channel, bot or link and pay per real user.</p><button class="b full" id="newc">New campaign</button><div id="sum"></div><div id="mine"></div>';
+  $('#newc').onclick = openWiz;
+  let m = []; try { m = await api('/api/mine'); } catch (e) { toast(e.message); }
+  if (view !== 'ads') return;
+  const act = m.filter(c => c.status === 'active').length, conv = m.reduce((a, c) => a + c.done, 0), spent = m.reduce((a, c) => a + c.done * c.price, 0);
+  $('#sum').innerHTML = `<div class="ink"><span>Total spend</span><b>${usd(spent)}</b></div><div class="two"><div class="tile2"><b>${act}<small> / ${MAXC}</small></b>Active campaigns</div><div class="tile2"><b>${conv}</b>Converted users</div></div><div class="h2">Your campaigns</div>`;
+  $('#mine').innerHTML = m.length ? m.map(c => {
+    const pct = Math.min(100, c.done / c.slots * 100), tot = c.slots * c.price;
+    return `<div class="rw2">${ring(pct)}<div style="flex:1;min-width:0"><div class="tt">${esc(c.title)}</div><div class="td" style="margin-top:2px">${esc(TYPE[c.type]?.n || '')}${c.premium ? ' · Premium' : ''} · ${c.done} / ${c.slots} users</div><div class="td" style="margin-top:2px">${usd(c.done * c.price)} of ${usd(tot)} spent</div>${c.type === 'manual' && c.pending ? `<button class="b s2" data-rv="${c.id}" style="margin-top:8px">Review ${c.pending} pending</button>` : ''}</div><span class="pill ${c.status === 'active' ? '' : 'x'}">${c.status === 'active' ? 'Active' : 'Done'}</span></div>`;
+  }).join('') : '<div class="empty">No campaigns yet.</div>';
+  $('#mine').querySelectorAll('[data-rv]').forEach(b => b.onclick = () => openReview(+b.dataset.rv));
+}
+const CROWN = '<svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>';
+const LANGS = [['ru', 'Russian'], ['en', 'English'], ['uk', 'Ukrainian'], ['hi', 'Hindi'], ['bn', 'Bengali'], ['ar', 'Arabic'], ['fa', 'Persian'], ['fr', 'French'], ['id', 'Indonesian'], ['es', 'Spanish'], ['pt', 'Portuguese'], ['tr', 'Turkish']];
+const PRESETS = [100, 500, 1000, 2000, 3000, 5000];
+function openWiz() { W = {s: 0, type: 'channel', url: '', title: '', description: '', reward: '0.005', budget: '1', premium: false, ttl: 24, langs: [], shot: false, kw: '', chan: '', code: '', dur: 90, freq: 0, capH: '', capD: '', geo: [], devs: [], max24: '', ititle: '', agree: false}; $('#w').hidden = false; document.body.classList.add('wz'); wiz(); }
+function closeWiz() { $('#w').hidden = true; document.body.classList.remove('wz'); }
+const wunit = () => (+W.reward || 0) * (W.premium ? 2 : 1);
+const wusers = () => { const u = wunit(); return u > 0 ? Math.min(100000, Math.floor((+W.budget || 0) / u + 1e-9)) : 0; };
+const uw = () => W.type === 'youtube' ? 'views' : W.type === 'link' ? 'visits' : 'users';
+const wset = n => { W.budget = String(+(n * wunit()).toFixed(4)); };
+const wwait = () => waitPrice(W.type, wunit());
+const wwaitTxt = () => W.type === 'ytsearch' ? 'Users watch for ' + W.dur + 's (+15s to search) and enter your secret code' : wwait() ? 'Users wait ' + wwait() / 1000 + 's before claiming' : 'No wait: users can claim right after opening';
+const langNames = () => W.langs.length ? W.langs.map(c => (LANGS.find(l => l[0] === c) || [0, c])[1]).join(', ') : 'Everyone';
+function wcost() {
+  const e = $('#cost'); if (!e) return; const n = wusers();
+  e.innerHTML = `<span>Estimated ${uw()}</span><b>${n}</b><span style="display:block;margin-top:4px">You pay ${usd(wunit())} per user · Total ${usd(n * wunit())}</span><span style="display:block;margin-top:4px">Available: ${usd(me.balance + (me.dep || 0))}</span><span style="display:block;margin-top:4px">${wwaitTxt()}</span>`;
+}
+function wiz() {
+  const T = TYPE[W.type], timed = W.type === 'miniapp' || !!PACKS[W.type], man = W.type === 'manual';
+  if (FIXED[W.type]) { W.reward = String(FIXED[W.type]); W.premium = false; }   // fixed-price types
+  if (PACKS[W.type]) { W.premium = false; if (!PACKS[W.type][+W.reward]) W.reward = '0.0003'; }
+  else if (W.type === 'ytsearch') { W.reward = String(ytPrice(+W.dur || 0)); }
+  else if (!FIXED[W.type] && ![0.001, 0.002, 0.005, 0.01].includes(+W.reward)) W.reward = '0.005';
+  const info = h => `<div class="box" style="display:flex;gap:12px;margin-top:14px;align-items:flex-start"><svg viewBox="0 0 24 24" style="color:var(--blue);margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/></svg><div class="td" style="margin:0;display:block">${h}</div></div>`;
+  const H = [['What should users do?', 'Pick the action you want.'], ['Where should they go?', ''], ['What will users see?', 'Keep it short and clear.'], ['Set your budget', 'Pick the price per user, then set how many users you want.'], ['Review your ad', 'Check everything before launching.']][W.s];
+  let b = '';
+  if (W.s === 0) b = '<div class="grid">' + Object.keys(TYPE).map(k => `<button class="tile${W.type === k ? ' on' : ''}" data-k="${k}">${ic(k)}${TYPE[k].n}</button>`).join('') + '</div>';
+  if (W.s === 1) b = (man ? info('Any action anywhere: a site, bot, app, game and so on. The user sends a report right in the app, with text and, if needed, a screenshot. You approve or reject it. Without your answer within 7 days the task is approved automatically.') : '') +
+    `<label>${T.l}</label><input data-f="url" inputmode="url" placeholder="${T.p}" value="${esc(W.url)}">${W.type === 'ytsearch' ? '<div id="ytp" class="ytp"></div><div class="hint">Paste your public YouTube video link. Users never see it: they must find your video by searching your keyword.</div>' : ''}` +
+    (T.v ? info(`To verify joins, add <b style="color:var(--blue)">@${esc(BOT_NAME)}</b> as an admin of your ${W.type === 'group' ? 'group' : 'channel'}. Public links only.`) + '<button class="b ghost full" id="chk" style="margin-top:12px">Check bot access</button><p class="hint" id="chks"></p>' : '') + (W.type === 'youtube' ? '<div class="hint">Use a public YouTube video or Shorts link. Users open it and watch for the chosen time.</div>' : '');
+  if (W.s === 2) {
+    const dmax = man ? 1000 : 80;
+    b = `<label>Ad title</label><input data-f="title" maxlength="20" placeholder="${man ? 'Register and complete the tutorial' : 'e.g. Join our crypto channel'}" value="${esc(W.title)}"><div class="hint" id="c_title">${W.title.length}/20 characters</div>
+    <label>${man ? 'What to do and what to send in the report' : 'Description'}</label><textarea data-f="description" maxlength="${dmax}" placeholder="${man ? 'From 10 to 1,000 characters' : 'Describe what users will get...'}"${man ? ' style="min-height:170px"' : ''}>${esc(W.description)}</textarea><div class="hint" id="c_description">${W.description.length}/${dmax} characters</div>` +
+      (man ? `<div class="box" style="display:flex;align-items:center;gap:12px;margin-top:16px"><div style="flex:1;min-width:0"><div class="tt" style="font-size:16px">Require a screenshot</div><div class="td" style="margin-top:2px">Users must attach a screenshot to their report</div></div><button class="sw${W.shot ? ' on' : ''}" id="ssw" aria-label="Require a screenshot"></button></div>` : '');
+  }
+  if (W.s === 3) b = `${FIXED[W.type] || PACKS[W.type] ? '' : `<div class="box prem${W.premium ? ' on' : ''}" style="display:flex;align-items:center;gap:12px;margin-top:18px"><div class="oi" style="width:44px;height:44px">${CROWN}</div><div style="flex:1;min-width:0"><div class="tt" style="font-size:16px">Target Premium users only</div><div class="td" style="margin-top:2px">Higher quality traffic, 2x price per user</div></div><button class="sw${W.premium ? ' on' : ''}" id="psw" aria-label="Premium users only"></button></div>`}
+  <label>${timed ? 'Price per user and wait time' : 'Price per user'}</label><div class="grid" style="margin-top:0">${(PACKS[W.type] ? Object.entries(PACKS[W.type]).map(([p, s]) => [+p, s]) : [[0.001, 5], [0.002, 10], [0.005, 30], [0.01, 60]]).filter(([r]) => !FIXED[W.type] || r === FIXED[W.type]).map(([r]) => { const p = r * (W.premium ? 2 : 1), w = waitPrice(W.type, p) / 1000; return `<button class="tile${+W.reward === r ? ' on' : ''}" data-r="${r}"><b style="font-size:21px">${usd(p)}</b><span class="td" style="margin:0">${timed && w ? w + ' sec wait' : 'per user'}</span></button>`; }).join('')}</div>
+  ${FIXED[W.type] ? `<p class="hint" style="margin-top:10px">${T.n} price is fixed at ${FIXED[W.type]} USDT per user.</p>` : ''}${PACKS[W.type] ? `<p class="hint" style="margin-top:10px">Each user can complete this task once every 24 hours. Every ${W.type === 'youtube' ? 'view' : 'visit'} uses one slot of your budget.</p>` : ''}
+  ${man ? `<label>Time to complete</label><div class="seg2">${[1, 3, 12, 24, 72].map(h => `<button data-h="${h}" class="${W.ttl === h ? 'on' : ''}">${h} h</button>`).join('')}</div><p class="hint">After opening the task, the user has this much time to send the report.</p>` : ''}
+  <label>Audience language (optional)</label><div class="fl wrap">${LANGS.map(([c, n]) => `<button data-l="${c}" class="${W.langs.includes(c) ? 'on' : ''}">${n}</button>`).join('')}</div><p class="hint">Users are matched by their Telegram app language. English also covers any language that is not in the list. Nothing selected means everyone.</p>
+  <label>Number of ${uw()}</label><div class="fl wrap">${(PACKS[W.type] ? [500, 1000, 3000, 5000, 10000, 20000] : PRESETS).map(n => `<button data-n="${n}" class="${wusers() === n ? 'on' : ''}">${n.toLocaleString('en')}</button>`).join('')}</div>
+  <label>Total budget (USDT)</label><input data-f="budget" type="number" step="0.1" min="0.1" placeholder="Min $0.10" value="${esc(W.budget)}"><div class="ink" id="cost"></div>`;
+  if (W.s === 4) {
+    const n = wusers(), c = n * wunit(), av2 = me.balance + (me.dep || 0);
+    const rw = (l, val) => `<div class="rx"><span style="color:var(--mute)">${l}</span><span style="text-align:right;word-break:break-all;max-width:62%;font-weight:600">${val}</span></div>`;
+    b = `<div class="box" style="margin-top:18px">${rw('Type', esc(T.n))}${rw('Link', esc(W.url) || '-')}${rw('Title', esc(W.title))}${rw(man ? 'Instructions' : 'Description', esc(W.description) || '-')}${man ? rw('Screenshot', W.shot ? 'Required' : 'Optional') + rw('Time to complete', W.ttl + ' h') : ''}${rw('Audience', (W.premium ? 'Premium users' : 'All users') + ' · ' + esc(langNames()))}${rw('Price per user', usd(wunit()))}${W.type === 'ytsearch' ? '' : rw('Wait time', wwait() ? wwait() / 1000 + ' sec' : 'None')}${rw('Estimated ' + uw(), n)}${rw('You pay', usd(c))}</div><p class="hint">Available: ${usd(av2)}${c > av2 ? ' · Not enough. Deposit TON in Wallet first.' : ''}</p><label class="cb" style="align-items:flex-start;margin-top:14px"><input type="checkbox" id="agree"${W.agree ? ' checked' : ''}><span class="td" style="margin:0;display:block">I confirm that I have read and accept the <button class="lk" data-rules style="padding:0;color:var(--blue);font-weight:700">rules</button> for creating campaigns.</span></label>`;
+  }
+  if (W.s === 2 && W.type === 'ytsearch') b = ytDetails();
+  if (W.s === 3 && W.type === 'ytsearch') b = ytBudget();
+  if (W.s === 4 && W.type === 'ytsearch') b = b.replace('<div class="box" style="margin-top:18px">', '<div class="box" style="margin-top:18px">' + ytRows());
+  $('#w').innerHTML = `<div class="bar"><button class="ib" id="wb" aria-label="Back">${BACK}</button><div class="bt">New campaign</div><button class="lk" id="wr">Rules</button></div>
+  <div class="db"><div class="ind">${['Type', 'Target', 'Details', 'Budget', 'Review'].map((l, i) => `<div class="${i <= W.s ? 'on' : ''}"><i></i>${l}</div>`).join('')}</div><h2>${H[0]}</h2><p class="sub" style="margin-bottom:0">${H[1]}</p>${b}</div>
+  <div class="wf"><button class="b full" id="wn">${['Continue', 'Continue', 'Continue', 'Review ad', 'Launch campaign'][W.s]}</button></div>`;
+  $('#wr').onclick = openRules;
+  $('#wb').onclick = () => W.s ? (W.s--, wiz()) : closeWiz();
+  $('#wn').onclick = wnext;
+  const q = (sel, fn) => $('#w').querySelectorAll(sel).forEach(fn);
+  q('.tile[data-k]', o => o.onclick = () => { W.type = o.dataset.k; wiz(); });
+  q('.tile[data-r]', o => o.onclick = () => { W.reward = o.dataset.r; wiz(); });
+  q('[data-h]', o => o.onclick = () => { W.ttl = +o.dataset.h; wiz(); });
+  q('[data-l]', o => o.onclick = () => { const c = o.dataset.l, i = W.langs.indexOf(c); i < 0 ? W.langs.push(c) : W.langs.splice(i, 1); wiz(); });
+  q('[data-n]', o => o.onclick = () => { wset(+o.dataset.n); wiz(); });
+  q('[data-d]', o => o.onclick = () => { W.dur = +o.dataset.d; wiz(); });
+  q('[data-gr]', o => o.onclick = () => { const r = o.dataset.gr; W.geo = r === '*all' ? Object.keys(CN) : r === '*none' ? [] : [...new Set([...W.geo, ...REG[r]])]; q('[data-gc]', c => { c.checked = W.geo.includes(c.dataset.gc); }); $('#gcn').textContent = geoTxt(); });
+  q('[data-gc]', o => o.onchange = () => { const c = o.dataset.gc; W.geo = o.checked ? [...new Set([...W.geo, c])] : W.geo.filter(x => x !== c); $('#gcn').textContent = geoTxt(); });
+  q('[data-dv]', o => o.onclick = () => { const k = o.dataset.dv; W.devs = W.devs.includes(k) ? W.devs.filter(x => x !== k) : [...W.devs, k]; o.classList.toggle('on'); $('#dvn').textContent = devTxt(); });
+  q('[data-fq]', o => o.onclick = () => { W.freq = +o.dataset.fq; q('[data-fq]', x => x.classList.toggle('on', x === o)); $('#fqn').textContent = fqLabel(); });
+  q('[data-f]', i => i.oninput = () => { W[i.dataset.f] = i.value; if (i.dataset.f === 'url') drawYtp(); if (i.dataset.f === 'dur') { W.reward = String(ytPrice(+W.dur || 0)); const pe = $('#ytprice'); if (pe) pe.innerHTML = usd(ytPrice(+W.dur || 0) * (W.premium ? 2 : 1)); } const c = $('#c_' + i.dataset.f); if (c) c.textContent = i.value.length + '/' + i.maxLength + ' characters'; if (W.s === 3) { wcost(); q('[data-n]', o => o.classList.toggle('on', wusers() === +o.dataset.n)); } });
+  const ck = $('#chk'); if (ck) ck.onclick = async () => {
+    const s = $('#chks'); s.style.color = ''; s.textContent = 'Checking...';
+    try { const d = await api('/api/check-chat', {type: W.type, url: W.url}); s.style.color = 'var(--ok)'; s.textContent = 'Bot is admin' + (d.title ? ' in ' + d.title : '') + '. You can continue.'; }
+    catch (e) { s.style.color = 'var(--bad)'; s.textContent = e.message; }
+  };
+  const ps = $('#psw'); if (ps) ps.onclick = () => { W.premium = !W.premium; wiz(); };
+  const ss = $('#ssw'); if (ss) ss.onclick = () => { W.shot = !W.shot; wiz(); };
+  const ag = $('#agree'); if (ag) ag.onchange = () => { W.agree = ag.checked; };
+  if (W.s === 1 && W.type === 'ytsearch') drawYtp();
+  if (W.s === 3) wcost();
+}
+async function wnext() {
+  if (W.s === 1 && !(TYPE[W.type].opt && !W.url.trim()) && !/^https:\/\/\S+$/.test(W.url.trim())) return toast('Enter a valid https link');
+  if (W.s === 1 && TYPE[W.type].v) { try { await api('/api/check-chat', {type: W.type, url: W.url}); } catch (e) { return toast(e.message); } }
+  if (W.s === 1 && W.type === 'youtube' && !/^https:\/\/(www\.|m\.)?(youtube\.com\/(watch\?|shorts\/|live\/)|youtu\.be\/)\S+$/.test(W.url.trim())) return toast('Enter a YouTube video link');
+  if (W.s === 1 && W.type === 'ytsearch' && !ytId(W.url)) return toast('Enter a YouTube video link');
+  if (W.s === 2 && !W.title.trim()) return toast('Enter a title');
+  if (W.s === 2 && W.type === 'ytsearch') { if (W.kw.trim().length < 3) return toast('Enter the search keyword'); if (W.chan.trim().length < 2) return toast('Enter the channel name'); if (W.code.trim().length < 3) return toast('The secret code needs at least 3 characters'); }
+  if (W.s === 3 && W.type === 'ytsearch' && !(+W.dur >= 30 && +W.dur <= 600)) return toast('Watch duration must be 30 to 600 seconds');
+  if (W.s === 2 && W.type === 'manual' && W.description.trim().length < 10) return toast('Write clear instructions (min 10 characters)');
+  if (W.s === 3) { if (!((+W.budget || 0) >= 0.1)) return toast('Minimum budget is $0.10'); if (wusers() < 1) return toast('Budget is too low for this reward'); }
+  if (W.s < 4) { W.s++; return wiz(); }
+  if (!W.agree) return toast('Please accept the rules to launch');
+  try {
+    await api('/api/create', {type: W.type, url: W.url, title: W.title.trim(), description: W.description.trim(), reward: W.reward, budget: W.budget, premium: W.premium, ttl: W.ttl, langs: W.langs, shot: W.shot, kw: W.kw, chan: W.chan, code: W.code, dur: W.dur, freq: W.freq, capH: W.capH, capD: W.capD, geo: W.geo, devs: W.devs, max24: W.max24, ititle: W.ititle});
+    toast('Campaign launched'); closeWiz(); refreshMe(); if (view === 'ads') showAds();
+  } catch (e) { toast(e.message); }
+}
+
+/* ---------- Invite ---------- */
+async function showRef() {
+  if (!me.id) await refreshMe();
+  v.innerHTML = '<h1>Invite &amp; earn</h1><p class="sub">Get 20% of your friends\' task earnings and 5% of their ad spend.</p><div id="rs"></div>';
+  const link = REF_BASE + '?startapp=ref_' + me.id, wlink = location.origin + location.pathname + '?ref=' + me.id;
+  let d = {count: 0, earned: 0, list: []}; try { d = await api('/api/referrals?sort=' + refSort); } catch (e) { toast(e.message); }
+  if (view !== 'ref') return;
+  $('#rs').innerHTML = `<div class="coupon"><div class="s">Your invite link</div><div class="lk2">${esc(link)}</div><div class="row2"><button class="b ghost" id="cp">Copy</button><button class="b" id="inv">Share</button></div><div class="s" style="margin-top:14px">Website link</div><div class="lk2">${esc(wlink)}</div><button class="b ghost s2" id="cpw">Copy website link</button></div>
+  <div class="two"><div class="tile2"><b>${d.count}</b>Friends joined</div><div class="tile2"><b style="color:var(--ok)">${usd4(d.earned)}</b>You earned</div></div>
+  <div class="ut" style="margin-top:24px">${[['new', 'Newest'], ['old', 'Oldest'], ['top', 'Top earners']].map(([k, l]) => `<button data-s="${k}" class="${refSort === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+  ${d.list.length ? d.list.map(r => `<div class="rw2">${av(r.name)}<div style="flex:1;min-width:0"><div class="tt">${esc(r.name)}</div><div class="td" style="margin-top:0">Joined ${new Date(r.joined).toLocaleDateString()}</div></div><span class="chip">${usd4(r.earned)}</span></div>`).join('') : '<div class="empty">No friends yet. Share your link to start earning.</div>'}`;
+  $('#cp').onclick = async () => { try { await navigator.clipboard.writeText(link); toast('Link copied'); } catch (e) { toast('Copy failed. Long-press the link'); } };
+  $('#cpw').onclick = async () => { try { await navigator.clipboard.writeText(wlink); toast('Website link copied'); } catch (e) { toast('Copy failed. Long-press the link'); } };
+  $('#inv').onclick = () => tg.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent('Complete tasks and earn crypto!'));
+  v.querySelectorAll('.ut button').forEach(c => c.onclick = () => { refSort = c.dataset.s; showRef(); });
+}
+
+/* ---------- Ranks ---------- */
+const CROWN2 = '<svg class="crown" viewBox="0 0 64 44"><path d="M7 36V15l14 9L32 7l11 17 14-9v21z" style="fill:#f7c331;stroke:#b9800b;stroke-width:3;stroke-linejoin:round"/><rect x="5" y="34" width="54" height="8" rx="3" style="fill:#f2b21d;stroke:#b9800b;stroke-width:3"/><circle cx="7" cy="12" r="4" style="fill:#fff3b0;stroke:#b9800b;stroke-width:2.5"/><circle cx="32" cy="5" r="4" style="fill:#fff3b0;stroke:#b9800b;stroke-width:2.5"/><circle cx="57" cy="12" r="4" style="fill:#fff3b0;stroke:#b9800b;stroke-width:2.5"/></svg>';
+const PLUS = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>', MINUS = '<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>';
+const TROPHY = '<svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 20h8M10 17h4"/></svg>';
+let howOpen = false;
+async function showBoard() {
+  if (bTab !== 'earn' && bTab !== 'ref') bTab = 'earn';
+  v.innerHTML = `<h1>Ranks</h1><p class="sub">Monthly contests. Compete, rank up, win.</p><div class="seg3">${[['earn', 'Earning'], ['ref', 'Referral']].map(([k, l]) => `<button data-t="${k}" class="${bTab === k ? 'on' : ''}">${l}</button>`).join('')}</div><div id="bl"></div>`;
+  v.querySelectorAll('.seg3 button').forEach(b => b.onclick = () => { bTab = b.dataset.t; showBoard(); });
+  let d = {rows: [], me: {v: 0, rank: 0, days: 0, prize: 0}, prizes: [], pool: 20, min: 0, dmin: 0, damt: 0, ends: 0, last: []};
+  try { d = await api('/api/contest?type=' + bTab); } catch (e) { toast(e.message); }
+  if (view !== 'board') return;
+  const R = d.rows, P = d.prizes || [], earn = bTab === 'earn', m = d.me, rings = ['#ffc83d', '#c5cbe0', '#d58a4e'];
+  const ms = Math.max(0, d.ends - Date.now()), left = Math.floor(ms / 864e5) + 'd ' + Math.floor(ms % 864e5 / 36e5) + 'h left';
+  const pool = d.pool || P.reduce((a, b) => a + b, 0);
+  const chips = P.map((p, i) => `<div class="pchip${i < 3 ? ' g' + (i + 1) : ''}"><span>${i + 1}${['st', 'nd', 'rd'][i] || 'th'}</span><b>${usd(p)}</b></div>`).join('');
+  const hero = `<div class="hero2"><div class="top2"><div class="tro">${TROPHY}</div><div class="ttl">${earn ? 'Earning contest' : 'Referral contest'}</div><div class="left">${left}</div></div><div class="pl">Prize pool</div><div class="pp">${usd(pool)}</div><div class="pchips">${chips}</div></div>`;
+  const how = earn
+    ? `Earn at least <b>${usd(d.damt)}</b> on <b>${d.dmin} different days</b> this month to be eligible. The top ${P.length} eligible earners share the ${usd(pool)} pool, ranked by total earned from tasks, ads and offers. Winners are paid to their balance automatically after the month ends (UTC).`
+    : `Ranked by the referral commission you earn from your friends this month. The top ${P.length} share the ${usd(pool)} pool. You need at least <b>${usd(d.min)}</b> to win. Winners are paid to their balance automatically after the month ends (UTC).`;
+  const howCard = `<div class="how"><button id="howb"><span>How it works</span><span id="howi">${howOpen ? MINUS : PLUS}</span></button><div class="hb" id="howbody"${howOpen ? '' : ' hidden'}>${how}</div></div>`;
+  const daysLeft = Math.ceil(ms / 864e5), need = d.dmin - m.days;
+  const msg = m.prize ? `You are in the prize zone: ${usd(m.prize)}` : earn ? (need <= 0 ? 'You are eligible. Keep climbing to reach the prize zone.' : need <= daysLeft ? `${need} more active day${need > 1 ? 's' : ''} needed to be eligible.` : 'Not enough days left this month to become eligible.') : 'Keep climbing to reach the prize zone.';
+  const youCard = `<div class="me2"><div class="r1">${av(me.name)}<div style="flex:1;min-width:0"><div class="tt" style="font-size:20px">You</div><div class="td" style="margin:0">Earned ${usd(m.v)}</div></div><div class="rb">#${m.rank}</div></div>${earn ? `<div style="display:flex;justify-content:space-between;margin:14px 0 8px;font-weight:700"><span>Active days</span><span>${m.days} / ${d.dmin}</span></div><div class="pbar"><i style="width:${Math.min(100, m.days / (d.dmin || 1) * 100)}%"></i></div>` : ''}<p style="margin:12px 0 0;color:var(--mute)">${msg}</p></div>`;
+  const top = R.length >= 3;
+  const col = (i, h) => {
+    const r = R[i], first = i === 0, sz = first ? 92 : 62;
+    return `<div class="pc2">${first ? CROWN2 : ''}<div class="pav" style="width:${sz}px;height:${sz}px;font-size:${first ? 40 : 26}px;background:${avc(r.name)};box-shadow:0 0 0 ${first ? 5 : 4}px ${rings[i]}${first ? ',0 0 28px rgba(255,200,61,.5)' : ''}">${esc([...String(r.name || '?')][0].toUpperCase())}</div>${first ? '<div class="king">KING</div>' : ''}<div class="pn" style="margin-top:${first ? 8 : 10}px">${esc(r.name)}</div><div style="font-weight:800">${usd(r.v)}</div>${r.prize ? `<span class="prz" style="margin-top:6px">${usd(r.prize)}</span>` : (earn && d.dmin ? `<div class="td" style="margin:6px 0 0;font-size:12px;display:block">${r.days}/${d.dmin} days</div>` : '')}<div class="pblk p${i + 1}" style="height:${h}px;margin-top:10px">${i + 1}</div></div>`;
+  };
+  const pod = top ? `<div class="pod2">${[[1, 86], [0, 120], [2, 68]].map(([i, h]) => col(i, h)).join('')}</div>` : '';
+  const rest = (top ? R.slice(3) : R).map((r, i) => {
+    const k = i + (top ? 4 : 1);
+    return `<div class="lr"><div class="rk2">${k}</div>${av(r.name)}<div class="mid"><div class="tt">${esc(r.name)}</div>${earn && d.dmin && !r.prize ? `<div class="dd"><div class="pbar"><i style="width:${Math.min(100, r.days / d.dmin * 100)}%"></i></div><span>${r.days}/${d.dmin} days</span></div>` : ''}</div>${r.prize ? `<span class="prz" style="margin:0">${usd(r.prize)}</span>` : ''}<b>${usd(r.v)}</b></div>`;
+  }).join('');
+  const last = d.last && d.last.length ? `<div class="h2">Last month's winners (${esc(d.last[0].month || '')})</div>` + d.last.map(w => `<div class="rw2"><div class="rk">${w.place}</div>${av(w.name)}<div style="flex:1;min-width:0"><div class="tt">${esc(w.name)}</div></div><span class="chip">${usd(w.prize)}</span></div>`).join('') : '';
+  $('#bl').innerHTML = hero + howCard + youCard + '<div class="h2" style="font-size:22px;margin:22px 0 0">Leaderboard</div>' + (R.length ? pod + rest : '<div class="empty">No rankings yet. Be the first.</div>') + last + `<div style="height:84px"></div><div class="you">${av(me.name)}<div style="flex:1;min-width:0">You · Earned ${usd(m.v)}</div><div class="rk" style="width:auto;font-size:22px">#${m.rank}</div></div>`;
+  $('#howb').onclick = () => { howOpen = !howOpen; $('#howbody').hidden = !howOpen; $('#howi').innerHTML = howOpen ? MINUS : PLUS; };
+}
+
+/* ---------- Wallet ---------- */
+function showWallet() {
+  v.innerHTML = `<h1>Wallet</h1><div class="ink"><span>Earnings (withdrawable)</span><b>${usd(me.balance)}</b></div>
+  ${me.acct === 'email' ? '' : `<div class="two"><div class="tile2"><b>${usd(me.dep || 0)}</b>Ad credit</div><div class="tile2" style="display:flex;align-items:center;justify-content:center"><button class="b" id="dep">Deposit TON</button></div></div>`}
+  <div class="box" style="margin-top:12px"><label>FaucetPay email or address</label><input id="addr" placeholder="you@example.com"${me.acct === 'email' ? ` value="${esc(me.email)}" readonly` : ''}><label>Amount (USDT, min 0.10)</label><input id="amt" type="number" step="0.01" min="0.1"><button class="b full" id="wd" style="margin-top:16px">Request withdrawal</button></div>`;
+  const dp = $('#dep'); if (dp) dp.onclick = openDeposit;
+  $('#wd').onclick = async () => {
+    try { await api('/api/withdraw', {address: $('#addr').value, amount: $('#amt').value}); toast('Withdrawal requested'); await refreshMe(); showWallet(); } catch (e) { toast(e.message); }
+  };
+}
+
+/* ---------- TON deposit ---------- */
+let depTimer = null;
+async function openDeposit() {
+  $('#t').hidden = false; document.body.classList.add('wz');
+  let d; try { d = await api('/api/deposit/info'); } catch (e) { toast(e.message); return closeDeposit(); }
+  const q = encodeURIComponent(d.comment), a = encodeURIComponent(d.address);
+  const row = (l, val, id) => `<label>${l}</label><div class="coupon" style="margin:0 0 4px;padding:12px"><div class="lk2" style="white-space:normal;word-break:break-all;margin:0 0 10px">${esc(val)}</div><button class="b ghost s2" id="${id}">Copy</button></div>`;
+  $('#t').innerHTML = `<div class="bar"><button class="ib" id="tb" aria-label="Back">${BACK}</button><div class="bt">Deposit TON</div><span style="width:40px"></span></div>
+  <div class="db"><div class="box">${row('1. Send TON to this address', d.address, 'ca')}${row('2. Add this comment (required)', d.comment, 'cc')}
+  <p class="hint" style="margin-top:12px">Without the comment we cannot match your deposit. Minimum ${d.min} TON. Current rate: 1 TON ≈ ${usd(d.price)}.</p></div>
+  <div class="row2" style="margin-top:14px"><button class="b" id="ow">Open in Tonkeeper</button><button class="b ghost" id="ob2">Other wallet</button></div>
+  <button class="b full ghost" id="sent" style="margin-top:12px">I've sent it</button><p class="hint" id="dst" style="margin-top:10px"></p>
+  <p class="hint">Deposits become ad credit for your campaigns. Ad credit cannot be withdrawn.</p>
+  ${d.history.length ? '<div class="h2">Recent deposits</div>' + d.history.map(h => `<div class="rw2"><div style="flex:1"><div class="tt">${(h.nano / 1e9).toFixed(2)} TON</div><div class="td" style="margin-top:0">${new Date(h.created_at).toLocaleString()}</div></div><span class="chip">+${usd(h.usd)}</span></div>`).join('') : ''}</div>`;
+  const cp = async (t) => { try { await navigator.clipboard.writeText(t); toast('Copied'); } catch (e) { toast('Copy failed'); } };
+  $('#tb').onclick = closeDeposit;
+  $('#ca').onclick = () => cp(d.address); $('#cc').onclick = () => cp(d.comment);
+  $('#ow').onclick = () => tg.openLink('https://app.tonkeeper.com/transfer/' + a + '?text=' + q);
+  $('#ob2').onclick = () => tg.openLink('ton://transfer/' + a + '?text=' + q);
+  $('#sent').onclick = pollDeposit;
+}
+function pollDeposit() {
+  clearInterval(depTimer); let n = 0; const st = $('#dst'), before = me.dep || 0;
+  st.textContent = 'Checking for your transfer. This can take a minute or two...';
+  const tick = async () => {
+    n++;
+    try {
+      const r = await api('/api/deposit/check', {}); await refreshMe();
+      if ((me.dep || 0) > before + 1e-9) { clearInterval(depTimer); st.textContent = 'Deposit received: +' + usdTxt((me.dep || 0) - before); toast('Deposit credited'); return; }
+    } catch (e) {}
+    if (n >= 20) { clearInterval(depTimer); st.textContent = 'Not found yet. If you already sent it, tap the button again in a few minutes.'; }
+  };
+  tick(); depTimer = setInterval(tick, 10000);
+}
+function closeDeposit() { clearInterval(depTimer); $('#t').hidden = true; document.body.classList.remove('wz'); refreshMe().then(() => { if (view === 'wallet') showWallet(); }); }
+
+/* ---------- Profile ---------- */
+function openProfile() { $('#p').hidden = false; document.body.classList.add('wz'); drawProfile(); }
+function closeProfile() { $('#p').hidden = true; document.body.classList.remove('wz'); }
+async function drawProfile() {
+  let p = {daily: 1, task: 1, ton: ''}; try { p = await api('/api/profile'); } catch (e) { toast(e.message); }
+  const ph = tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.photo_url;
+  const sw = (k, l, on) => `<div class="rx"><span>${l}</span><button class="sw${on ? ' on' : ''}" data-k="${k}" aria-label="${l}"></button></div>`;
+  $('#p').innerHTML = `<div class="bar"><button class="ib" id="pb" aria-label="Back">${BACK}</button><div class="bt">Profile</div><span style="width:40px"></span></div>
+  <div class="db"><div style="display:flex;align-items:center;gap:16px;margin-bottom:8px">${ph ? `<img src="${esc(ph)}" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover">` : av(me.name).replace('class="av"', 'class="av" data-big="1"')}<div><div class="tt" style="font-size:22px">${esc(me.name)}</div><div class="td" style="margin-top:0">ID ${esc(me.id)}</div></div></div>
+  <div class="h2">Notifications</div>${sw('daily', 'Daily claim', p.daily)}${sw('task', 'New tasks', p.task)}
+  <div class="h2">Connected accounts</div>
+  <div class="rx"><span>Telegram</span><span class="gr">Connected</span></div>
+  <div class="rx"><span>TON wallet</span>${p.ton ? '<span><span class="gr">Connected</span> <button class="b s2 ghost" id="trm" style="margin-left:8px">Remove</button></span>' : '<button class="b s2" id="tc">Connect</button>'}</div><div id="tf" style="margin-top:12px"></div><div class="h2">Info</div><div class="rx"><span>Rules</span><button class="b s2 ghost" data-rules>View</button></div>${me.acct === 'email' ? '<div class="rx"><span>FaucetPay email</span><span style="font-weight:600;word-break:break-all;text-align:right">' + esc(me.email) + '</span></div>' : ''}${WEB ? '<div class="rx"><span>Session</span><button class="b s2 ghost" id="lo">Log out</button></div>' : ''}</div>`;
+  $('#pb').onclick = closeProfile;
+  const lo = $('#lo'); if (lo) lo.onclick = () => { try { localStorage.removeItem('tkn'); } catch (e) {} TOKEN = ''; closeProfile(); initLanding(); };
+  $('#p').querySelectorAll('.sw').forEach(s => s.onclick = async () => {
+    s.classList.toggle('on'); try { await api('/api/profile', {[s.dataset.k]: s.classList.contains('on')}); } catch (e) { s.classList.toggle('on'); toast(e.message); }
+  });
+  const tc = $('#tc'); if (tc) tc.onclick = () => {
+    $('#tf').innerHTML = '<input id="ton" placeholder="Your TON wallet address"><button class="b full" id="tsv" style="margin-top:12px">Save wallet</button>';
+    $('#tsv').onclick = async () => { try { await api('/api/profile', {ton: $('#ton').value}); toast('Wallet connected'); drawProfile(); } catch (e) { toast(e.message); } };
+  };
+  const trm = $('#trm'); if (trm) trm.onclick = async () => { try { await api('/api/profile', {ton: ''}); drawProfile(); } catch (e) { toast(e.message); } };
+}
+$('#me').onclick = openProfile;
+
+/* ---------- Website mode: landing page + Telegram Login Widget ---------- */
+function startApp() { document.body.classList.remove('land'); refreshMe().then(applyAcct); showEarn(); }
+let acctDone = false;
+function applyAcct() {
+  const ab = document.querySelector('.tabs [data-v="ads"]'); if (ab) ab.hidden = me.acct === 'email';
+  if (me.acct === 'email' && !acctDone) { acctDone = true; earnTab = 'offers'; if (view === 'earn') showEarn(); }
+}
+const getRef = () => { try { return localStorage.getItem('ref') || ''; } catch (e) { return ''; } };
+let lInit = false, tgMounted = false;
+function mountTg() {
+  if (tgMounted) return; tgMounted = true;
+  const box = $('#tgw');
+  window.onTgAuth = async u => {
+    try {
+      const r = await fetch(API + '/api/web/login', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({auth: u, ref: getRef()})});
+      const d = await r.json(); if (!r.ok) throw new Error(d.error || 'Login failed');
+      localStorage.setItem('tkn', d.token); location.href = location.pathname;
+    } catch (e) { toast(e.message || 'Login failed'); }
+  };
+  const s = document.createElement('script'); s.async = true; s.src = 'https://telegram.org/js/telegram-widget.js?22';
+  s.setAttribute('data-telegram-login', BOT_NAME); s.setAttribute('data-size', 'large'); s.setAttribute('data-radius', '12'); s.setAttribute('data-onauth', 'onTgAuth(user)'); s.setAttribute('data-request-access', 'write');
+  box.appendChild(s);
+}
+function initLanding() {
+  document.body.classList.add('land');
+  try { const q = new URLSearchParams(location.search).get('ref'); if (/^\d{1,15}$/.test(q || '')) localStorage.setItem('ref', q); } catch (e) {}
+  const ref = getRef(), tgl = REF_BASE + (ref ? '?startapp=ref_' + ref : ''); $('#otg').href = tgl; $('#otg2').href = tgl;
+  if (lInit) return;
+  lInit = true;
+  loadLive('wlive', 'wtrack', true);
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12}); document.querySelectorAll('#landing [data-rv]').forEach(el => { el.classList.add('rv'); io.observe(el); }); }
+  document.querySelectorAll('[data-lt]').forEach(b => b.onclick = () => {
+    document.querySelectorAll('[data-lt]').forEach(x => x.classList.toggle('on', x === b));
+    $('#lmail').hidden = b.dataset.lt !== 'mail'; $('#ltg').hidden = b.dataset.lt !== 'tg';
+    if (b.dataset.lt === 'tg') mountTg();
+  });
+  $('#lgo').onclick = async () => {
+    const email = $('#lemail').value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return toast('Enter a valid FaucetPay email');
+    const btn = $('#lgo'); btn.disabled = true;
+    try {
+      const r = await fetch(API + '/api/web/email-login', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email, ref: getRef()})});
+      const d = await r.json(); if (!r.ok) throw new Error(d.error || 'Login failed');
+      TOKEN = d.token; try { localStorage.setItem('tkn', d.token); } catch (e) {} startApp();
+    } catch (e) { toast(e.message || 'Login failed'); }
+    btn.disabled = false;
+  };
+}
+
+document.querySelectorAll('.tabs button').forEach(n => n.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === n));
+  view = n.dataset.v; ({earn: showEarn, ads: showAds, ref: showRef, board: showBoard, wallet: showWallet})[view]();
+});
+if (WEB && !TOKEN) initLanding(); else { refreshMe().then(applyAcct); showEarn(); }
+</script></body></html>
